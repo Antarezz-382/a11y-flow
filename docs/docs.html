@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docs — A11yMate</title>
+    <meta
+      name="description"
+      content="Documentation for A11yMate CLI and browser extension. Run local WCAG 2.2 AA audits and get copy-paste fixes."
+    />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <style>
+      :root {
+        --bg: #09090b;
+        --surface: #121215;
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.12);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: min(1040px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(9, 9, 11, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand img {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] {
+        color: var(--text);
+      }
+
+      main {
+        padding: 3.5rem 0 4.5rem;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+      }
+
+      .lead {
+        margin: 0 0 2.5rem;
+        max-width: 65ch;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .docs-grid {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 88px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+      }
+
+      .sidebar a {
+        color: var(--muted);
+        padding: 0.35rem 0.6rem;
+        border-radius: 6px;
+        border-left: 2px solid transparent;
+      }
+
+      .sidebar a:hover {
+        color: var(--text);
+        background: var(--surface);
+        border-left-color: var(--accent);
+      }
+
+      section {
+        margin-bottom: 3rem;
+        scroll-margin-top: 88px;
+      }
+
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      p {
+        margin: 0 0 1rem;
+        color: var(--muted);
+      }
+
+      pre {
+        margin: 0 0 1.25rem;
+        padding: 1rem 1.15rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 0.87rem;
+        line-height: 1.55;
+        color: var(--text);
+      }
+
+      code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 0.12rem 0.35rem;
+        color: var(--text);
+      }
+
+      pre code {
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 1.25rem;
+        font-size: 0.9rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.7rem 0.9rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        color: var(--text);
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      td {
+        color: var(--muted);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .callout {
+        padding: 1rem 1.15rem;
+        background: var(--accent-soft);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+        border-radius: 10px;
+        color: var(--text);
+        font-size: 0.93rem;
+      }
+
+      .callout a {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 1.75rem 0;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1.25rem;
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 760px) {
+        .docs-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .sidebar {
+          position: static;
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="index.html">
+          <img src="icon.png" alt="" aria-hidden="true" />
+          <span>A11yMate</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="docs.html" aria-current="page">Docs</a></li>
+            <li><a href="index.html#cli">CLI</a></li>
+            <li><a href="index.html#extension">Extension</a></li>
+            <li>
+              <a
+                href="https://github.com/Antarezz-382/a11y-mate"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="eyebrow">Documentation</div>
+      <h1>A11yMate Docs</h1>
+      <p class="lead">
+        Run local WCAG 2.2 AA accessibility audits against HTML, JSX, and TSX
+        source files or live browser pages—with zero network requests and
+        copy-paste fixes.
+      </p>
+
+      <div class="docs-grid">
+        <aside class="sidebar" aria-label="On this page">
+          <a href="#quick-start">Quick Start</a>
+          <a href="#cli-usage">CLI Usage</a>
+          <a href="#extension">Browser Extension</a>
+          <a href="#rules">Supported Rules</a>
+          <a href="#ci">CI Integration</a>
+        </aside>
+
+        <div>
+          <section id="quick-start">
+            <h2>Quick Start</h2>
+            <p>Scan your project directory directly from the terminal:</p>
+            <pre><code>npx a11y-mate scan ./src</code></pre>
+            <div class="callout">
+              Want to see real output before installing? Check the
+              <a href="sample-report.md">sample Markdown report</a> generated
+              from the repo's <code>examples/</code> folder.
+            </div>
+          </section>
+
+          <section id="cli-usage">
+            <h2>CLI Usage</h2>
+            <p>Generate machine-readable JSON or Markdown reports locally:</p>
+            <pre><code># Output JSON report
+node packages/cli/dist/index.js scan examples --format json --output report.json
+
+# Output Markdown report
+node packages/cli/dist/index.js scan examples --format md --output report.md</code></pre>
+            <p>
+              The CLI exits with a non-zero code when accessibility errors are
+              found, making it ready for automated pipelines.
+            </p>
+          </section>
+
+          <section id="extension">
+            <h2>Browser Extension</h2>
+            <p>Build and load the extension locally in Chrome or Edge:</p>
+            <pre><code>git clone https://github.com/Antarezz-382/a11y-mate
+cd a11y-mate
+pnpm install
+pnpm build</code></pre>
+            <p>
+              Open <code>chrome://extensions</code> (or
+              <code>edge://extensions</code>), enable
+              <strong>Developer mode</strong>, click
+              <strong>Load unpacked</strong>, and select
+              <code>packages/extension/dist</code>.
+            </p>
+          </section>
+
+          <section id="rules">
+            <h2>Supported Rules</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th>Severity</th>
+                  <th>WCAG</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>button-name</code></td>
+                  <td>error</td>
+                  <td>4.1.2</td>
+                </tr>
+                <tr>
+                  <td><code>form-label</code></td>
+                  <td>error</td>
+                  <td>1.3.1, 3.3.2, 4.1.2</td>
+                </tr>
+                <tr>
+                  <td><code>html-lang</code></td>
+                  <td>error</td>
+                  <td>3.1.1</td>
+                </tr>
+                <tr>
+                  <td><code>img-alt</code></td>
+                  <td>error</td>
+                  <td>1.1.1</td>
+                </tr>
+                <tr>
+                  <td><code>inline-contrast</code></td>
+                  <td>warning</td>
+                  <td>1.4.3</td>
+                </tr>
+                <tr>
+                  <td><code>link-name</code></td>
+                  <td>error</td>
+                  <td>2.4.4, 4.1.2</td>
+                </tr>
+                <tr>
+                  <td><code>positive-tabindex</code></td>
+                  <td>warning</td>
+                  <td>2.4.3</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="ci">
+            <h2>CI Integration</h2>
+            <p>
+              Use the CLI inside GitHub Actions to catch accessibility
+              regressions. If running a smoke test against intentionally broken
+              examples, append <code>|| true</code> so the job continues:
+            </p>
+            <pre><code>- name: Demo scan (CLI smoke test)
+  run: |
+    node packages/cli/dist/index.js scan examples --format json --output report.json || true</code></pre>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>MIT License · WCAG 2.2 AA · 100% Local</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="sample-report.md">Sample report</a>
+          <a
+            href="https://github.com/Antarezz-382/a11y-mate"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
