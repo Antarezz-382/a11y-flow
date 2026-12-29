@@ -26,7 +26,7 @@ jobs:
 
       - name: Demo scan (CLI smoke test)
         run: |
-          node packages/cli/dist/index.js scan examples --format json --output report.json
+          node packages/cli/dist/index.js scan examples --format json --output report.json || true
           node -e "const r=require('./report.json'); if(r.summary.errors<1) throw new Error('demo should find errors'); console.log('demo OK:', r.summary)"
 
       - name: Upload extension artifact
