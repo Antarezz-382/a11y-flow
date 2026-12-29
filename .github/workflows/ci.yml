@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build + typecheck + test
+        run: pnpm verify
+
+      - name: Demo scan (CLI smoke test)
+        run: |
+          node packages/cli/dist/index.js scan examples --format json --output report.json
+          node -e "const r=require('./report.json'); if(r.summary.errors<1) throw new Error('demo should find errors'); console.log('demo OK:', r.summary)"
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-mate-extension
+          path: packages/extension/dist

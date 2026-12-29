@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A11yMate demo — accessible page</title>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Acme Store home">
+    <nav aria-label="Main">
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Welcome to our store</h1>
+    <img src="hero.jpg" alt="A barista pouring latte art">
+    <p style="color: #767676; background-color: #ffffff;">
+      This gray passes WCAG AA at 4.54:1.
+    </p>
+
+    <form>
+      <label for="name">Your name</label>
+      <input id="name" type="text">
+      <label for="email">Email address</label>
+      <input id="email" type="email">
+      <button type="submit">Subscribe</button>
+    </form>
+
+    <div class="card">
+      <button aria-label="Add to cart"><img src="cart.svg" alt=""></button>
+    </div>
+  </main>
+</body>
+</html>

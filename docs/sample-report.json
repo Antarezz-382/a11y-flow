@@ -1,0 +1,263 @@
+{
+  "tool": "a11y-mate",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-29T04:32:07.689Z",
+  "target": "examples",
+  "privacy": "local-only",
+  "summary": {
+    "filesScanned": 4,
+    "errors": 12,
+    "warnings": 4,
+    "byRule": {
+      "html-lang": 1,
+      "img-alt": 4,
+      "link-name": 1,
+      "inline-contrast": 3,
+      "form-label": 3,
+      "button-name": 3,
+      "positive-tabindex": 1
+    }
+  },
+  "findings": [
+    {
+      "ruleId": "html-lang",
+      "severity": "error",
+      "message": "<html> is missing a lang attribute. Screen readers need it to pick the right pronunciation.",
+      "file": "examples/bad-page.html",
+      "line": 2,
+      "column": 1,
+      "snippet": "<html>",
+      "fix": {
+        "description": "Set the page language, e.g. lang=\"en\" or lang=\"id\".",
+        "before": "<html>",
+        "after": "<html lang=\"en\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "img-alt",
+      "severity": "error",
+      "message": "<img> is missing an alt attribute. Describe the image, or use alt=\"\" if it is purely decorative.",
+      "file": "examples/bad-page.html",
+      "line": 9,
+      "column": 5,
+      "snippet": "<img src=\"logo.png\">",
+      "fix": {
+        "description": "Add alt text that conveys the purpose of the image.",
+        "before": "<img src=\"logo.png\">",
+        "after": "<img src=\"logo.png\" alt=\"Describe the image purpose\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "link-name",
+      "severity": "error",
+      "message": "Link has no discernible text. Add link text or an aria-label.",
+      "file": "examples/bad-page.html",
+      "line": 11,
+      "column": 7,
+      "snippet": "<a href=\"/pricing\"></a>",
+      "fix": {
+        "description": "Tell screen-reader users where this link goes.",
+        "before": "<a href=\"/pricing\">",
+        "after": "<a href=\"/pricing\" aria-label=\"Describe the link destination\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "img-alt",
+      "severity": "error",
+      "message": "<img> is missing an alt attribute. Describe the image, or use alt=\"\" if it is purely decorative.",
+      "file": "examples/bad-page.html",
+      "line": 18,
+      "column": 5,
+      "snippet": "<img src=\"hero.jpg\">",
+      "fix": {
+        "description": "Add alt text that conveys the purpose of the image.",
+        "before": "<img src=\"hero.jpg\">",
+        "after": "<img src=\"hero.jpg\" alt=\"Describe the image purpose\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "inline-contrast",
+      "severity": "warning",
+      "message": "Inline text contrast is 2.84:1, below the WCAG AA minimum of 4.5:1.",
+      "file": "examples/bad-page.html",
+      "line": 19,
+      "column": 5,
+      "snippet": "<p style=\"color: #999999; background-color: #ffffff;\">\n      This gray-on-white text fails WCAG AA contrast.\n    </p>",
+      "fix": {
+        "description": "Replace the text color with #767676 (ratio 4.54:1 — passes WCAG AA (4.5:1)).",
+        "before": "color: #999999; background-color: #ffffff; /* 2.84:1 — fails */",
+        "after": "color: #767676; background-color: #ffffff; /* 4.54:1 */",
+        "language": "css"
+      }
+    },
+    {
+      "ruleId": "inline-contrast",
+      "severity": "warning",
+      "message": "Inline text contrast is 2.32:1, below the WCAG AA minimum of 3:1.",
+      "file": "examples/bad-page.html",
+      "line": 22,
+      "column": 5,
+      "snippet": "<p style=\"color: #aaaaaa; background-color: #ffffff; font-size: 26px;\">\n      Large text has a lower bar (3:1) but this still fails.\n    </p>",
+      "fix": {
+        "description": "Replace the text color with #949494 (ratio 3.03:1 — passes WCAG AA (3:1)).",
+        "before": "color: #aaaaaa; background-color: #ffffff; /* 2.32:1 — fails */",
+        "after": "color: #949494; background-color: #ffffff; /* 3.03:1 */",
+        "language": "css"
+      }
+    },
+    {
+      "ruleId": "form-label",
+      "severity": "error",
+      "message": "<input> has no programmatic label. Use <label for>, a wrapping <label>, or aria-label. Placeholder is not a label.",
+      "file": "examples/bad-page.html",
+      "line": 27,
+      "column": 7,
+      "snippet": "<input type=\"text\" placeholder=\"Your name\">",
+      "fix": {
+        "description": "Prefer a visible <label for=\"...\">; aria-label is the quick fix.",
+        "before": "<input type=\"text\" placeholder=\"Your name\">",
+        "after": "<input type=\"text\" placeholder=\"Your name\" aria-label=\"Describe this field\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "form-label",
+      "severity": "error",
+      "message": "<input> has no programmatic label. Use <label for>, a wrapping <label>, or aria-label. Placeholder is not a label.",
+      "file": "examples/bad-page.html",
+      "line": 28,
+      "column": 7,
+      "snippet": "<input type=\"email\" placeholder=\"Email address\">",
+      "fix": {
+        "description": "Prefer a visible <label for=\"...\">; aria-label is the quick fix.",
+        "before": "<input type=\"email\" placeholder=\"Email address\">",
+        "after": "<input type=\"email\" placeholder=\"Email address\" aria-label=\"Describe this field\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "button-name",
+      "severity": "error",
+      "message": "<button> has no accessible name. Add visible text or an aria-label.",
+      "file": "examples/bad-page.html",
+      "line": 29,
+      "column": 7,
+      "snippet": "<button></button>",
+      "fix": {
+        "description": "Name the button after the action it performs, e.g. \"Close dialog\".",
+        "before": "<button>",
+        "after": "<button aria-label=\"Describe the action\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "positive-tabindex",
+      "severity": "warning",
+      "message": "tabindex=\"3\" breaks the natural focus order. Use tabindex=\"0\" and reorder the DOM instead.",
+      "file": "examples/bad-page.html",
+      "line": 32,
+      "column": 5,
+      "snippet": "<div tabindex=\"3\" class=\"card\">\n      <button><img src=\"cart.svg\"></button>\n    </div>",
+      "fix": {
+        "description": "Use tabindex=\"0\" so focus follows DOM order.",
+        "before": "<div tabindex=\"3\" class=\"card\">",
+        "after": "<div tabindex=\"0\" class=\"card\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "button-name",
+      "severity": "error",
+      "message": "<button> has no accessible name. Add visible text or an aria-label.",
+      "file": "examples/bad-page.html",
+      "line": 33,
+      "column": 7,
+      "snippet": "<button><img src=\"cart.svg\"></button>",
+      "fix": {
+        "description": "Name the button after the action it performs, e.g. \"Close dialog\".",
+        "before": "<button>",
+        "after": "<button aria-label=\"Describe the action\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "img-alt",
+      "severity": "error",
+      "message": "<img> is missing an alt attribute. Describe the image, or use alt=\"\" if it is purely decorative.",
+      "file": "examples/bad-page.html",
+      "line": 33,
+      "column": 15,
+      "snippet": "<img src=\"cart.svg\">",
+      "fix": {
+        "description": "Add alt text that conveys the purpose of the image.",
+        "before": "<img src=\"cart.svg\">",
+        "after": "<img src=\"cart.svg\" alt=\"Describe the image purpose\">",
+        "language": "html"
+      }
+    },
+    {
+      "ruleId": "form-label",
+      "severity": "error",
+      "message": "<input> has no programmatic label. Use <label for>, a wrapping <label>, or aria-label. Placeholder is not a label.",
+      "file": "examples/components/Card.tsx",
+      "line": 17,
+      "column": 9,
+      "snippet": "<input type=\"email\" placeholder=\"Email address\" />",
+      "fix": {
+        "description": "Prefer a visible <label for=\"...\">; aria-label is the quick fix.",
+        "before": "<input type=\"email\" placeholder=\"Email address\" />",
+        "after": "<input type=\"email\" placeholder=\"Email address\" aria-label=\"Describe this field\" />",
+        "language": "jsx"
+      }
+    },
+    {
+      "ruleId": "img-alt",
+      "severity": "error",
+      "message": "<img> is missing an alt attribute. Describe the image, or use alt=\"\" if it is purely decorative.",
+      "file": "examples/components/Hero.jsx",
+      "line": 4,
+      "column": 7,
+      "snippet": "<img src=\"/hero.jpg\" />",
+      "fix": {
+        "description": "Add alt text that conveys the purpose of the image.",
+        "before": "<img src=\"/hero.jpg\" />",
+        "after": "<img src=\"/hero.jpg\" alt=\"Describe the image purpose\" />",
+        "language": "jsx"
+      }
+    },
+    {
+      "ruleId": "inline-contrast",
+      "severity": "warning",
+      "message": "Inline text contrast is 2.32:1, below the WCAG AA minimum of 4.5:1.",
+      "file": "examples/components/Hero.jsx",
+      "line": 5,
+      "column": 7,
+      "snippet": "<h1 style={{ color: '#aaaaaa', backgroundColor: '#ffffff' }}>\n        Build something everyone can use\n      </h1>",
+      "fix": {
+        "description": "Replace the text color with #767676 (ratio 4.54:1 — passes WCAG AA (4.5:1)).",
+        "before": "color: #aaaaaa; background-color: #ffffff; /* 2.32:1 — fails */",
+        "after": "color: #767676; background-color: #ffffff; /* 4.54:1 */",
+        "language": "css"
+      }
+    },
+    {
+      "ruleId": "button-name",
+      "severity": "error",
+      "message": "<button> has no accessible name. Add visible text or an aria-label.",
+      "file": "examples/components/Hero.jsx",
+      "line": 8,
+      "column": 7,
+      "snippet": "<button className=\"icon-btn\" onClick={() => console.log('play')}>\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" />\n      </button>",
+      "fix": {
+        "description": "Name the button after the action it performs, e.g. \"Close dialog\".",
+        "before": "<button className=\"icon-btn\" onClick={() => console.log('play')}>",
+        "after": "<button className=\"icon-btn\" onClick={() => console.log('play')} aria-label=\"Describe the action\">",
+        "language": "jsx"
+      }
+    }
+  ]
+}

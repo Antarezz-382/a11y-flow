@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>A11yMate demo — page with issues</title>
+</head>
+<body>
+  <header>
+    <img src="logo.png">
+    <nav>
+      <a href="/pricing"></a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Welcome to our store</h1>
+    <img src="hero.jpg">
+    <p style="color: #999999; background-color: #ffffff;">
+      This gray-on-white text fails WCAG AA contrast.
+    </p>
+    <p style="color: #aaaaaa; background-color: #ffffff; font-size: 26px;">
+      Large text has a lower bar (3:1) but this still fails.
+    </p>
+
+    <form>
+      <input type="text" placeholder="Your name">
+      <input type="email" placeholder="Email address">
+      <button></button>
+    </form>
+
+    <div tabindex="3" class="card">
+      <button><img src="cart.svg"></button>
+    </div>
+  </main>
+</body>
+</html>

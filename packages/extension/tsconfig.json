@@ -1,0 +1,1 @@
+{"extends": "../../tsconfig.base.json", "compilerOptions": {"noEmit": true, "lib": ["ES2022", "DOM", "DOM.Iterable"], "jsx": "react-jsx", "types": ["chrome"], "baseUrl": ".", "paths": {"@a11y-mate/core": ["../core/src/index.ts"]}}, "include": ["src"]}

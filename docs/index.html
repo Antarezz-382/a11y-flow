@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A11yMate — accessibility audit with ready-to-paste fixes</title>
+  <meta name="description" content="Browser extension + local CLI that finds accessibility issues and hands you the exact code fix. Zero server cost, 100% private." />
+  <link rel="icon" href="icon.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1117; --panel: #171a23; --border: #2a2f40;
+      --text: #e6e8f0; --muted: #9aa1b5; --accent: #818cf8; --green: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    header img { width: 56px; height: 56px; border-radius: 14px; }
+    h1 { font-size: 34px; margin: 0; }
+    h2 { margin-top: 48px; font-size: 22px; }
+    .tagline { color: var(--muted); font-size: 18px; margin: 4px 0 20px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel);
+    }
+    .badge-green { color: var(--green); border-color: rgba(74,222,128,.4); }
+    .badge-accent { color: var(--accent); border-color: rgba(129,140,248,.4); }
+    pre {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; overflow-x: auto; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace;
+    }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
+    p code, li code { background: var(--panel); padding: 2px 6px; border-radius: 6px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); }
+    .cta {
+      display: inline-block; margin-top: 12px; padding: 10px 22px; border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff;
+      text-decoration: none; font-weight: 600;
+    }
+    footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    .good { color: var(--green); }
+    .bad { color: #f87171; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icon.png" alt="A11yMate logo" />
+      <div>
+        <h1>A11yMate</h1>
+        <p class="tagline">Accessibility audit that hands you the fix, not just the error.</p>
+      </div>
+    </header>
+
+    <div class="badges">
+      <span class="badge badge-green">Zero Server Cost — $0/month</span>
+      <span class="badge badge-accent">Privacy First — 100% local</span>
+      <span class="badge">MIT License</span>
+      <span class="badge">WCAG 2.2 AA</span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🧩 Browser extension</h3>
+        <p>Click the icon on any page. axe-core finds violations; A11yMate turns each one into a copy-paste fix — the exact passing hex color, the exact aria-label.</p>
+      </div>
+      <div class="card">
+        <h3>⌨️ Local CLI</h3>
+        <p><code>npx a11y-mate scan ./src</code> audits HTML/JSX/TSX with real parsers and writes Markdown/JSON reports. Zero network requests.</p>
+      </div>
+      <div class="card">
+        <h3>💸 Free forever</h3>
+        <p>No server, no database, no API bill. Everything runs in your browser or on your machine. Sponsorship funds improvements, not survival.</p>
+      </div>
+    </div>
+
+    <h2>Use it in 2 minutes</h2>
+    <pre><code># Scan your project — nothing leaves your machine
+npx a11y-mate scan ./src
+
+# Shareable report for your team or client
+npx a11y-mate scan ./src --format md --output a11y-report.md
+
+# CI mode: exit 1 on errors (--strict: on warnings too)
+npx a11y-mate scan ./src --strict</code></pre>
+
+    <p>Example finding — notice it gives you the <em>solution</em>:</p>
+    <pre><code><span class="bad">✖ error  img-alt 5:3</span> — &lt;img&gt; is missing an alt attribute.
+  before: &lt;img src="hero.png"&gt;
+  after:  <span class="good">&lt;img src="hero.png" alt="Describe the image purpose"&gt;</span>
+
+<span class="bad">⚠ warning  inline-contrast 19:5</span> — contrast 2.85:1, below 4.5:1.
+  before: color: #999999; background-color: #ffffff;
+  after:  <span class="good">color: #767676; background-color: #ffffff; /* 4.54:1 ✓ */</span></code></pre>
+
+    <h2>Install the extension (load unpacked)</h2>
+    <pre><code>git clone https://github.com/Antarezz-382/a11y-mate
+cd a11y-mate && pnpm install && pnpm build</code></pre>
+    <p>Then open <code>chrome://extensions</code> → enable <strong>Developer mode</strong> →
+      <strong>Load unpacked</strong> → select <code>packages/extension/dist</code>.
+      Open any website and click the A11yMate icon.</p>
+
+    <h2>Honest coverage note</h2>
+    <p>Automated checks catch roughly <strong>30–40% of accessibility issues</strong>. A11yMate
+      accelerates the mechanical part of WCAG compliance — always also test with a keyboard and
+      a screen reader. See the <a href="sample-report.md">sample report</a> generated from our
+      demo files.</p>
+
+    <a class="cta" href="https://github.com/Antarezz-382/a11y-mate">View on GitHub →</a>
+
+    <footer>
+      MIT © 2026 A11yMate contributors · No tracking on this page ·
+      <a href="https://github.com/Antarezz-382/a11y-mate/blob/main/SPONSOR.md">Sponsor the project 💜</a>
+    </footer>
+  </main>
+</body>
+</html>
