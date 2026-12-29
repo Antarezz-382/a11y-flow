@@ -32,5 +32,5 @@ jobs:
       - name: Upload extension artifact
         uses: actions/upload-artifact@v4
         with:
-          name: a11y-mate-extension
+          name: a11y-flow-extension
           path: packages/extension/dist

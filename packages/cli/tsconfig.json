@@ -1,1 +1,10 @@
-{"extends": "../../tsconfig.base.json", "compilerOptions": {"noEmit": true, "types": ["node"], "baseUrl": ".", "paths": {"@a11y-mate/core": ["../core/src/index.ts"]}}, "include": ["src", "test"]}
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": { "@a11y-flow/core": ["../core/src/index.ts"] }
+  },
+  "include": ["src", "test"]
+}

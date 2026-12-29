@@ -1,4 +1,4 @@
-import type { AxeViolationLike } from '@a11y-mate/core';
+import type { AxeViolationLike } from '@a11y-flow/core';
 
 export interface AxeRunResult {
   url: string;

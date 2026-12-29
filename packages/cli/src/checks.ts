@@ -6,8 +6,8 @@ import {
   parseColor,
   requiredContrastThreshold,
   roundRatio,
-} from '@a11y-mate/core';
-import type { Finding, FixSuggestion } from '@a11y-mate/core';
+} from '@a11y-flow/core';
+import type { Finding, FixSuggestion } from '@a11y-flow/core';
 import type { AttrValue, ParsedDocument, SourceElement } from './model.js';
 
 function attr(el: SourceElement, name: string): AttrValue | undefined {

@@ -1,4 +1,4 @@
-# Contributing to A11yMate
+# Contributing to A11yFlow
 
 Thanks for helping make the web more accessible! ♿
 
@@ -53,4 +53,4 @@ pnpm demo     # scan examples/ and write docs/sample-report.md
 ## Reporting bugs
 
 Include: the file/snippet being scanned (or page URL for the extension),
-expected vs actual finding, and `a11y-mate --version`.
+expected vs actual finding, and `a11y-flow --version`.

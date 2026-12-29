@@ -28,7 +28,7 @@ describe('reports', () => {
 
   it('renders a Markdown report with fixes', () => {
     const md = renderMarkdown(result);
-    expect(md).toContain('# A11yMate Accessibility Report');
+    expect(md).toContain('# A11yFlow Accessibility Report');
     expect(md).toContain('## Summary by rule');
     expect(md).toContain('**Suggested fix**');
     expect(md).toContain('```css');
@@ -37,7 +37,7 @@ describe('reports', () => {
 
   it('renders valid JSON with summary and findings', () => {
     const parsed = JSON.parse(renderJson(result, '0.1.0'));
-    expect(parsed.tool).toBe('a11y-mate');
+    expect(parsed.tool).toBe('a11y-flow');
     expect(parsed.summary.errors).toBe(2);
     expect(parsed.findings).toHaveLength(3);
     expect(parsed.privacy).toBe('local-only');

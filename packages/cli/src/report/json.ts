@@ -4,7 +4,7 @@ import type { ScanResult } from '../scan.js';
 export function renderJson(result: ScanResult, version: string): string {
   return JSON.stringify(
     {
-      tool: 'a11y-mate',
+      tool: 'a11y-flow',
       version,
       generatedAt: new Date().toISOString(),
       target: result.target,

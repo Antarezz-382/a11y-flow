@@ -4,7 +4,7 @@ export async function scanActiveTab(): Promise<AxeRunResult> {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id) throw new Error('No active tab found.');
   if (!/^https?:/i.test(tab.url ?? '')) {
-    throw new Error('A11yMate scans http(s) pages only. Open a website and try again.');
+    throw new Error('A11yFlow scans http(s) pages only. Open a website and try again.');
   }
 
   await chrome.scripting.executeScript({

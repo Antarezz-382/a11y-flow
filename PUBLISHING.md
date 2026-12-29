@@ -6,8 +6,8 @@ registration, once per lifetime). npm, GitHub, GitHub Pages and Firefox AMO are 
 ## 1. GitHub repo
 
 ```bash
-cd a11y-mate
-git remote add origin git@github.com:<you>/a11y-mate.git
+cd a11y-flow
+git remote add origin git@github.com:<you>/a11y-flow.git
 git push -u origin main
 ```
 
@@ -16,11 +16,11 @@ Then replace every `Antarezz-382` / `Antarezz-382` placeholder in:
 
 - CI (`.github/workflows/ci.yml`) runs automatically on push.
 - **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / `docs`.
-  Your site: `https://<you>.github.io/a11y-mate/`.
+  Your site: `https://<you>.github.io/a11y-flow/`.
 
 ## 2. npm (CLI)
 
-The name `a11y-mate` was **available** at the time of writing (checked against the registry).
+The name `a11y-flow` was **available** at the time of writing (checked against the registry).
 
 ```bash
 npm login
@@ -29,10 +29,10 @@ pnpm build
 npm publish --access public
 ```
 
-Note: `@a11y-mate/core` is a workspace dependency bundled into `dist/index.js` at build time,
+Note: `@a11y-flow/core` is a workspace dependency bundled into `dist/index.js` at build time,
 so the published CLI has no dependency on it. Verify with `npm pack --dry-run` first.
 
-Test from anywhere: `npx a11y-mate scan ./src`.
+Test from anywhere: `npx a11y-flow scan ./src`.
 
 ## 3. Chrome Web Store (extension)
 

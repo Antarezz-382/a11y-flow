@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { EnrichedNode, EnrichedViolation, Impact } from '@a11y-mate/core';
+import type { EnrichedNode, EnrichedViolation, Impact } from '@a11y-flow/core';
 import { highlightElement } from './scan.js';
 
 const IMPACT_LABEL: Record<Impact, string> = {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { enrichAxeViolation } from '@a11y-mate/core';
-import type { EnrichedViolation, Impact } from '@a11y-mate/core';
+import { enrichAxeViolation } from '@a11y-flow/core';
+import type { EnrichedViolation, Impact } from '@a11y-flow/core';
 import { scanActiveTab } from './scan.js';
 import type { AxeRunResult } from '../types.js';
 import { ViolationCard } from './components.js';
@@ -69,7 +69,7 @@ export function App() {
         <div className="brand">
           <span className="logo" aria-hidden="true">♿</span>
           <div>
-            <h1>A11yMate</h1>
+            <h1>A11yFlow</h1>
             <p className="tagline">Audit + ready-to-paste fixes</p>
           </div>
         </div>

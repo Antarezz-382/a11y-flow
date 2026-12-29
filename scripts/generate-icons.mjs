@@ -111,5 +111,5 @@ for (const size of [16, 48, 128]) {
   writeFileSync(`packages/extension/icons/icon${size}.png`, renderIcon(size));
   console.log(`icon${size}.png written`);
 }
-copyFileSync('packages/extension/icons/icon128.png', 'docs/icon.png');
-console.log('docs/icon.png written');
+copyFileSync('packages/extension/icons/icon128.png', 'docs/icon1.png');
+console.log('docs/icon1.png written');
