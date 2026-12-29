@@ -1,126 +1,2603 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>A11yMate — accessibility audit with ready-to-paste fixes</title>
-  <meta name="description" content="Browser extension + local CLI that finds accessibility issues and hands you the exact code fix. Zero server cost, 100% private." />
-  <link rel="icon" href="icon.png" />
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0f1117; --panel: #171a23; --border: #2a2f40;
-      --text: #e6e8f0; --muted: #9aa1b5; --accent: #818cf8; --green: #4ade80;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 16px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
-    header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
-    header img { width: 56px; height: 56px; border-radius: 14px; }
-    h1 { font-size: 34px; margin: 0; }
-    h2 { margin-top: 48px; font-size: 22px; }
-    .tagline { color: var(--muted); font-size: 18px; margin: 4px 0 20px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-    .badge {
-      font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--panel);
-    }
-    .badge-green { color: var(--green); border-color: rgba(74,222,128,.4); }
-    .badge-accent { color: var(--accent); border-color: rgba(129,140,248,.4); }
-    pre {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; overflow-x: auto; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace;
-    }
-    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
-    p code, li code { background: var(--panel); padding: 2px 6px; border-radius: 6px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .card h3 { margin: 0 0 8px; font-size: 16px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    a { color: var(--accent); }
-    .cta {
-      display: inline-block; margin-top: 12px; padding: 10px 22px; border-radius: 10px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff;
-      text-decoration: none; font-weight: 600;
-    }
-    footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
-    .good { color: var(--green); }
-    .bad { color: #f87171; }
-  </style>
-</head>
-<body>
-  <main>
-    <header>
-      <img src="icon.png" alt="A11yMate logo" />
-      <div>
-        <h1>A11yMate</h1>
-        <p class="tagline">Accessibility audit that hands you the fix, not just the error.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A11yMate — accessibility audit that hands you the fix</title>
+    <meta
+      name="description"
+      content="A11yMate finds accessibility violations and hands you the exact code fix. Browser extension + local CLI. 100% local, zero server cost, MIT licensed."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" href="icon.png" type="image/png" />
+    <style>
+      /* ============================================================
+         Tokens
+         ============================================================ */
+      :root {
+        color-scheme: dark;
+        --bg: #09090b;
+        --surface: #121215;
+        --surface-2: #17171b;
+        --code-bg: #0d0d10;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --subtle: #8f8f9a;
+        --accent: #34d399;
+        --accent-soft: rgba(52, 211, 153, 0.1);
+        --accent-ink: #052e1c;
+        --red: #f87171;
+        --red-soft: rgba(248, 113, 113, 0.09);
+        --green: #4ade80;
+        --green-soft: rgba(74, 222, 128, 0.08);
+        --amber: #fbbf24;
+        --font-sans: "Inter", "Geist", ui-sans-serif, system-ui, -apple-system,
+          "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+          Consolas, "Liberation Mono", monospace;
+        --radius: 12px;
+        --container: 1120px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+
+      ::selection {
+        background: rgba(52, 211, 153, 0.28);
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 200;
+        padding: 10px 16px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        border-radius: 8px;
+        transform: translateY(-200%);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+      }
+
+      /* ============================================================
+         Header / Navigation
+         ============================================================ */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(9, 9, 11, 0);
+        border-bottom: 1px solid transparent;
+        transition: background-color 0.2s ease, border-color 0.2s ease,
+          backdrop-filter 0.2s ease;
+      }
+
+      .site-header.is-scrolled {
+        background: rgba(9, 9, 11, 0.82);
+        border-bottom-color: var(--border);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .header-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        flex-shrink: 0;
+      }
+
+      .brand svg {
+        width: 26px;
+        height: 26px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-size: 17px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 7px 12px;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-link svg {
+        width: 14px;
+        height: 14px;
+        opacity: 0.75;
+      }
+
+      /* ============================================================
+         Hero
+         ============================================================ */
+      .hero {
+        position: relative;
+        padding: 72px 0 104px;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.035) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.035) 1px,
+            transparent 1px
+          );
+        background-size: 64px 64px;
+        -webkit-mask-image: radial-gradient(
+          ellipse 65% 60% at 25% 15%,
+          #000 0%,
+          transparent 72%
+        );
+        mask-image: radial-gradient(
+          ellipse 65% 60% at 25% 15%,
+          #000 0%,
+          transparent 72%
+        );
+      }
+
+      .hero > .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: 56px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 22px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 1px;
+      }
+
+      .hero h1 {
+        margin: 0 0 20px;
+        font-size: clamp(2.5rem, 5.2vw, 4rem);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+
+      .hero h1 .accent {
+        color: var(--accent);
+      }
+
+      .hero-sub {
+        margin: 0 0 30px;
+        max-width: 46ch;
+        font-size: 1.075rem;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 8px;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background-color 0.15s ease, border-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .btn-primary:hover {
+        background: #6ee7b7;
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* Copyable command */
+      .cmd-box {
+        display: inline-flex;
+        align-items: stretch;
+        max-width: 100%;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+
+      .cmd-prompt {
+        display: inline-flex;
+        align-items: center;
+        padding: 0 0 0 14px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--accent);
+        user-select: none;
+      }
+
+      .cmd-box code {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 14px 10px 8px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--text);
+        white-space: nowrap;
+        overflow-x: auto;
+      }
+
+      .copy-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 14px;
+        border: 0;
+        border-left: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.15s ease, background-color 0.15s ease;
+        flex-shrink: 0;
+      }
+
+      .copy-btn:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .copy-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .copy-btn .icon-done,
+      .copy-btn .label-done {
+        display: none;
+      }
+
+      .copy-btn.is-copied {
+        color: var(--accent);
+      }
+
+      .copy-btn.is-copied .icon-default,
+      .copy-btn.is-copied .label-default {
+        display: none;
+      }
+
+      .copy-btn.is-copied .icon-done,
+      .copy-btn.is-copied .label-done {
+        display: inline-flex;
+      }
+
+      /* Subtle metadata bar (no pills) */
+      .meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+        row-gap: 6px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--subtle);
+      }
+
+      .meta-bar li {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      .meta-bar li + li::before {
+        content: "";
+        width: 1px;
+        height: 11px;
+        background: var(--border-strong);
+      }
+
+      /* ============================================================
+         Diff window (signature visual)
+         ============================================================ */
+      .diff-window {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        min-width: 0;
+      }
+
+      .diff-titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 16px;
+        background: rgba(255, 255, 255, 0.025);
+        border-bottom: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .diff-file {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .diff-file svg {
+        width: 14px;
+        height: 14px;
+        color: var(--subtle);
+        flex-shrink: 0;
+      }
+
+      .diff-file span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .diff-wcag {
+        color: var(--subtle);
+        white-space: nowrap;
+      }
+
+      .diff-finding {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .finding-rule {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+      }
+
+      .finding-rule .rule-name {
+        color: var(--amber);
+        font-weight: 500;
+      }
+
+      .finding-rule .rule-sev {
+        color: var(--subtle);
+      }
+
+      .finding-msg {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .diff-body {
+        padding: 8px 0;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        line-height: 1.7;
+        background: var(--code-bg);
+      }
+
+      .diff-line {
+        display: grid;
+        grid-template-columns: 40px 18px minmax(0, 1fr);
+        align-items: baseline;
+        padding: 1px 16px 1px 0;
+        white-space: pre;
+      }
+
+      .diff-line .ln {
+        text-align: right;
+        padding-right: 12px;
+        color: var(--subtle);
+        user-select: none;
+      }
+
+      .diff-line .sign {
+        color: var(--subtle);
+        user-select: none;
+      }
+
+      .diff-line .code {
+        padding-right: 16px;
+      }
+
+      .diff-line.is-context .code {
+        color: var(--muted);
+      }
+
+      .diff-line.is-del {
+        background: var(--red-soft);
+      }
+
+      .diff-line.is-del .sign,
+      .diff-line.is-del .ln {
+        color: var(--red);
+      }
+
+      .diff-line.is-del .code {
+        color: #fca5a5;
+      }
+
+      .diff-line.is-add {
+        background: var(--green-soft);
+      }
+
+      .diff-line.is-add .sign,
+      .diff-line.is-add .ln {
+        color: var(--green);
+      }
+
+      .diff-line.is-add .code {
+        color: #86efac;
+      }
+
+      .tok-punc {
+        color: #a1a1aa;
+      }
+
+      .tok-attr {
+        color: #d4d4d8;
+      }
+
+      .tok-str {
+        color: #e4e4e7;
+      }
+
+      .diff-line.is-del .tok-attr,
+      .diff-line.is-del .tok-str,
+      .diff-line.is-del .tok-punc {
+        color: inherit;
+      }
+
+      .diff-line.is-add .tok-attr,
+      .diff-line.is-add .tok-str,
+      .diff-line.is-add .tok-punc {
+        color: inherit;
+      }
+
+      .diff-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 16px;
+        padding: 11px 16px;
+        border-top: 1px solid var(--border);
+        background: var(--green-soft);
+      }
+
+      .diff-result {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #a7f3d0;
+        min-width: 0;
+      }
+
+      .diff-result svg {
+        width: 15px;
+        height: 15px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      .diff-footer .copy-btn {
+        padding: 6px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: 7px;
+        background: rgba(9, 9, 11, 0.4);
+      }
+
+      /* ============================================================
+         Sections
+         ============================================================ */
+      .section {
+        padding: 96px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .section-head {
+        max-width: 640px;
+        margin-bottom: 44px;
+      }
+
+      .section-label {
+        margin: 0 0 12px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .section-head h2 {
+        margin: 0 0 12px;
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+
+      .section-head p {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--muted);
+      }
+
+      /* ============================================================
+         Asymmetric Bento showcase
+         ============================================================ */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px;
+        min-width: 0;
+      }
+
+      .card-ext {
+        grid-column: span 7;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-cli {
+        grid-column: span 5;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-privacy {
+        grid-column: span 12;
+        padding: 36px 40px;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 48px;
+        align-items: start;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .icon-tile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        color: var(--accent);
+        background: rgba(255, 255, 255, 0.02);
+        flex-shrink: 0;
+      }
+
+      .icon-tile svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+
+      .card-desc {
+        margin: 0 0 24px;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 56ch;
+      }
+
+      /* Browser extension mockup */
+      .browser {
+        margin-top: auto;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .browser-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.16);
+        flex-shrink: 0;
+      }
+
+      .browser-url {
+        margin-left: 8px;
+        padding: 3px 10px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--subtle);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+
+      .browser-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 232px;
+        min-height: 252px;
+      }
+
+      .page-preview {
+        padding: 20px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .sk {
+        height: 8px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .sk-title {
+        width: 55%;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.14);
+        margin-bottom: 4px;
+      }
+
+      .sk-short {
+        width: 62%;
+      }
+
+      .flagged {
+        position: relative;
+        margin: 6px 0;
+        padding: 10px 12px;
+        border: 1px solid rgba(248, 113, 113, 0.55);
+        border-radius: 6px;
+        background: rgba(248, 113, 113, 0.07);
+        font-size: 13px;
+        color: #c9c9d1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .flag-tag {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--red);
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        border-radius: 4px;
+        padding: 1px 5px;
+        white-space: nowrap;
+      }
+
+      .popup {
+        border-left: 1px solid var(--border);
+        background: var(--surface);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .popup-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .popup-brand {
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+
+      .popup-count {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--subtle);
+      }
+
+      .popup-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--code-bg);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .popup-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .sev {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--red);
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+
+      .popup-rule {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .popup-msg {
+        margin: 0;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .popup-code {
+        margin: 0;
+        padding: 8px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        line-height: 1.6;
+        overflow-x: auto;
+      }
+
+      .popup-code .del {
+        display: block;
+        color: #fca5a5;
+      }
+
+      .popup-code .add {
+        display: block;
+        color: #86efac;
+      }
+
+      .popup-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .mock-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 9px;
+        border-radius: 5px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .mock-link {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .popup-foot {
+        margin-top: auto;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--subtle);
+      }
+
+      /* CLI terminal mockup */
+      .terminal {
+        margin-top: auto;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .terminal-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.025);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--subtle);
+      }
+
+      .terminal-bar .term-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+
+      .terminal-bar svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+
+      .terminal-body {
+        margin: 0;
+        padding: 14px 14px 16px;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        line-height: 1.7;
+        color: var(--muted);
+        tab-size: 2;
+      }
+
+      .terminal-body .t-prompt {
+        color: var(--accent);
+        user-select: none;
+      }
+
+      .terminal-body .t-cmd {
+        color: var(--text);
+      }
+
+      .terminal-body .t-flag {
+        color: var(--accent);
+      }
+
+      .terminal-body .t-err {
+        color: var(--red);
+      }
+
+      .terminal-body .t-warn {
+        color: var(--amber);
+      }
+
+      .terminal-body .t-rule {
+        color: var(--text);
+      }
+
+      .terminal-body .t-file {
+        color: var(--subtle);
+      }
+
+      .terminal-body .t-before {
+        color: #fca5a5;
+      }
+
+      .terminal-body .t-after {
+        color: #86efac;
+      }
+
+      .terminal-body .t-dim {
+        color: var(--subtle);
+      }
+
+      .terminal-body .t-ok {
+        color: var(--green);
+      }
+
+      /* Privacy editorial card */
+      .privacy-copy h3 {
+        margin: 0 0 14px;
+        font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+
+      .privacy-copy p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--muted);
+        max-width: 44ch;
+      }
+
+      .privacy-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .privacy-list li {
+        display: grid;
+        grid-template-columns: 128px minmax(0, 1fr);
+        gap: 20px;
+        align-items: baseline;
+        padding: 16px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .privacy-list li:last-child {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .privacy-list dt,
+      .privacy-term {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      .privacy-desc {
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      /* ============================================================
+         Quickstart tabs
+         ============================================================ */
+      .quickstart {
+        padding: 96px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .tabs {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .tablist {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .tab {
+        position: relative;
+        padding: 14px 20px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 550;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .tab:hover {
+        color: var(--text);
+      }
+
+      .tab[aria-selected="true"] {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .tab[aria-selected="true"]::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--accent);
+      }
+
+      .tab:focus-visible {
+        outline-offset: -3px;
+      }
+
+      .tab-panel {
+        display: block;
+      }
+
+      .tab-panel[hidden] {
+        display: none;
+      }
+
+      .code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px 10px 18px;
+        border-bottom: 1px solid var(--border);
+        background: var(--code-bg);
+      }
+
+      .code-file {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--subtle);
+      }
+
+      .code-file svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .code-head .copy-btn {
+        padding: 6px 11px;
+        border: 1px solid var(--border-strong);
+        border-radius: 7px;
+        background: transparent;
+      }
+
+      .code-block {
+        margin: 0;
+        padding: 20px 22px;
+        background: var(--code-bg);
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.75;
+        color: var(--text);
+        tab-size: 2;
+      }
+
+      .code-block code {
+        font-family: inherit;
+      }
+
+      .tok-comment {
+        color: var(--subtle);
+        font-style: italic;
+      }
+
+      .tok-cmd {
+        color: var(--text);
+      }
+
+      .tok-bin {
+        color: var(--accent);
+      }
+
+      .tok-flag {
+        color: var(--accent);
+      }
+
+      .tok-string {
+        color: #d4d4d8;
+      }
+
+      .tok-key {
+        color: #d4d4d8;
+      }
+
+      .tok-value {
+        color: var(--accent);
+      }
+
+      .tok-punc {
+        color: var(--subtle);
+      }
+
+      .tab-notes {
+        padding: 20px 22px 24px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .tab-notes p {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .steps {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+        display: grid;
+        gap: 10px;
+      }
+
+      .steps li {
+        counter-increment: step;
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 10px;
+        align-items: baseline;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .steps li::before {
+        content: counter(step);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--accent);
+        border: 1px solid var(--border-strong);
+        border-radius: 5px;
+        width: 22px;
+        height: 22px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(1px);
+      }
+
+      .steps code,
+      .tab-notes code {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+
+      /* ============================================================
+         Footer
+         ============================================================ */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 40px 0 36px;
+      }
+
+      .footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px 40px;
+        margin-bottom: 28px;
+      }
+
+      .footer-brand {
+        max-width: 340px;
+      }
+
+      .footer-brand .brand {
+        margin-bottom: 10px;
+      }
+
+      .footer-brand p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 13.5px;
+      }
+
+      .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      .footer-links svg {
+        width: 13px;
+        height: 13px;
+        opacity: 0.7;
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 24px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--subtle);
+      }
+
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+
+      .footer-meta li {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-meta li + li::before {
+        content: "";
+        width: 1px;
+        height: 10px;
+        background: var(--border-strong);
+      }
+
+      /* ============================================================
+         Responsive
+         ============================================================ */
+      @media (max-width: 980px) {
+        .hero {
+          padding: 48px 0 80px;
+        }
+
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 44px;
+        }
+
+        .card-ext,
+        .card-cli {
+          grid-column: span 12;
+        }
+
+        .card-privacy {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 28px;
+          padding: 28px;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .container {
+          padding: 0 18px;
+        }
+
+        .section,
+        .quickstart {
+          padding: 68px 0;
+        }
+
+        .section-head {
+          margin-bottom: 32px;
+        }
+
+        .card {
+          padding: 22px;
+        }
+
+        .card-privacy {
+          padding: 24px 22px;
+        }
+
+        .browser-body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .popup {
+          border-left: 0;
+          border-top: 1px solid var(--border);
+        }
+
+        .privacy-list li {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 4px;
+          padding: 14px 0;
+        }
+
+        .tab {
+          flex: 1 1 auto;
+          padding: 12px 14px;
+          font-size: 13px;
+        }
+
+        .code-block {
+          padding: 16px;
+          font-size: 12px;
+        }
+
+        .code-head,
+        .tab-notes {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+      }
+
+      @media (max-width: 460px) {
+        .header-inner {
+          gap: 8px;
+        }
+
+        .brand-name {
+          font-size: 16px;
+        }
+
+        .nav-link {
+          padding: 6px 7px;
+          font-size: 12.5px;
+        }
+
+        .nav-link svg {
+          display: none;
+        }
+
+        .cmd-box {
+          width: 100%;
+        }
+
+        .cmd-box code {
+          flex: 1 1 auto;
+          min-width: 0;
+          font-size: 12px;
+        }
+
+        .hero-actions .btn {
+          flex: 1 1 auto;
+        }
+
+        .diff-line {
+          grid-template-columns: 30px 14px minmax(0, 1fr);
+          font-size: 11.5px;
+        }
+
+        .diff-line .ln {
+          padding-right: 8px;
+        }
+      }
+
+      /* ============================================================
+         Reduced motion
+         ============================================================ */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============================================================
+         Header
+         ============================================================ -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="A11yMate home">
+          <img src="icon.png" alt="A11lyMate logo" width="32" height="32" />
+          <span class="brand-name">A11yMate</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="docs.html">Docs</a></li>
+            <li><a class="nav-link" href="#cli">CLI</a></li>
+            <li><a class="nav-link" href="#extension">Extension</a></li>
+            <li>
+              <a
+                class="nav-link"
+                href="https://github.com/Antarezz-382/a11y-mate"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
     </header>
 
-    <div class="badges">
-      <span class="badge badge-green">Zero Server Cost — $0/month</span>
-      <span class="badge badge-accent">Privacy First — 100% local</span>
-      <span class="badge">MIT License</span>
-      <span class="badge">WCAG 2.2 AA</span>
-    </div>
+    <main id="main">
+      <!-- ============================================================
+           Hero
+           ============================================================ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Open-source accessibility tooling</p>
+              <h1 id="hero-title">
+                Accessibility audit that hands you
+                <span class="accent">the fix</span>, not just the error.
+              </h1>
+              <p class="hero-sub">
+                A11yMate scans your source or the page in your browser, pinpoints
+                the WCAG violation, and gives you the exact passing code to paste
+                in. Runs entirely on your machine.
+              </p>
 
-    <div class="cards">
-      <div class="card">
-        <h3>🧩 Browser extension</h3>
-        <p>Click the icon on any page. axe-core finds violations; A11yMate turns each one into a copy-paste fix — the exact passing hex color, the exact aria-label.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#quickstart">
+                  Get Started
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+                <a
+                  class="btn btn-secondary"
+                  href="https://github.com/Antarezz-382/a11y-mate"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M9 19c-4 1.2-4-2.1-6-2.6m12 5v-3.6a3.1 3.1 0 0 0-.9-2.4c2.8-.3 5.9-1.4 5.9-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.4s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.2 0C6.5 2.2 5.4 2.5 5.4 2.5a4.5 4.5 0 0 0-.1 3.4A4.8 4.8 0 0 0 4 9.2c0 4.8 3.1 5.9 5.9 6.2a3.1 3.1 0 0 0-.9 2.4V21"
+                    />
+                  </svg>
+                  View on GitHub
+                </a>
+              </div>
+
+              <div class="cmd-box">
+                <span class="cmd-prompt" aria-hidden="true">$</span>
+                <code id="hero-cmd">npx a11y-mate scan ./src</code>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy="hero-cmd"
+                  aria-label="Copy CLI command"
+                >
+                  <svg
+                    class="icon-default"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg
+                    class="icon-done"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                  <span class="label-default">Copy</span>
+                  <span class="label-done">Copied</span>
+                </button>
+              </div>
+
+              <ul class="meta-bar" aria-label="Project facts">
+                <li>MIT License</li>
+                <li>WCAG 2.2 AA</li>
+                <li>100% local</li>
+                <li>$0 server cost</li>
+              </ul>
+            </div>
+
+            <!-- Signature visual: before/after diff -->
+            <div class="diff-window" aria-label="Example accessibility fix">
+              <div class="diff-titlebar">
+                <span class="diff-file">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 3v5h5" />
+                  </svg>
+                  <span>src/Pricing.tsx</span>
+                </span>
+                <span class="diff-wcag">WCAG 1.4.3</span>
+              </div>
+
+              <div class="diff-finding">
+                <div class="finding-rule">
+                  <span class="rule-name">inline-contrast</span>
+                  <span class="rule-sev">warning &middot; line 14</span>
+                </div>
+                <p class="finding-msg">
+                  Inline text contrast is 2.85:1 &mdash; below the 4.5:1 AA
+                  minimum for normal text.
+                </p>
+              </div>
+
+              <div class="diff-body" role="group" aria-label="Code diff">
+                <div class="diff-line is-context">
+                  <span class="ln">13</span>
+                  <span class="sign" aria-hidden="true"> </span>
+                  <span class="code"><span class="tok-punc">&lt;</span><span class="tok-attr">section</span> <span class="tok-attr">class</span>=<span class="tok-str">"pricing"</span><span class="tok-punc">&gt;</span></span>
+                </div>
+                <div class="diff-line is-del">
+                  <span class="ln">14</span>
+                  <span class="sign" aria-hidden="true">-</span>
+                  <span class="code"><span class="tok-punc">&lt;</span><span class="tok-attr">p</span> <span class="tok-attr">style</span>=<span class="tok-str">"color: #999999; background: #ffffff;"</span><span class="tok-punc">&gt;</span></span>
+                </div>
+                <div class="diff-line is-add">
+                  <span class="ln">14</span>
+                  <span class="sign" aria-hidden="true">+</span>
+                  <span class="code"><span class="tok-punc">&lt;</span><span class="tok-attr">p</span> <span class="tok-attr">style</span>=<span class="tok-str">"color: #767676; background: #ffffff;"</span><span class="tok-punc">&gt;</span></span>
+                </div>
+                <div class="diff-line is-context">
+                  <span class="ln">15</span>
+                  <span class="sign" aria-hidden="true"> </span>
+                  <span class="code">  Plans start at $9 a month</span>
+                </div>
+                <div class="diff-line is-context">
+                  <span class="ln">16</span>
+                  <span class="sign" aria-hidden="true"> </span>
+                  <span class="code"><span class="tok-punc">&lt;/</span><span class="tok-attr">p</span><span class="tok-punc">&gt;</span></span>
+                </div>
+                <div class="diff-line is-context">
+                  <span class="ln">17</span>
+                  <span class="sign" aria-hidden="true"> </span>
+                  <span class="code"><span class="tok-punc">&lt;/</span><span class="tok-attr">section</span><span class="tok-punc">&gt;</span></span>
+                </div>
+              </div>
+
+              <div class="diff-footer">
+                <span class="diff-result">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                  Suggested fix &mdash; 4.54:1, passes WCAG AA
+                </span>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy-text='<p style="color: #767676; background: #ffffff;"&gt;'
+                  aria-label="Copy the fixed line"
+                >
+                  <svg
+                    class="icon-default"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg
+                    class="icon-done"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                  <span class="label-default">Copy fix</span>
+                  <span class="label-done">Copied</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           Feature showcase (asymmetric bento)
+           ============================================================ -->
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-label">How it works</p>
+            <h2 id="features-title">Three surfaces. One fix-first engine.</h2>
+            <p>
+              Inspect a live page, scan a repository from the terminal, or drop
+              it into CI &mdash; every route returns the same copy-paste fix.
+            </p>
+          </div>
+
+          <div class="bento">
+            <!-- Browser Extension -->
+            <article class="card card-ext" id="extension">
+              <div class="card-head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M3 9h18" />
+                    <path d="M7 6.5h.01" />
+                    <path d="M10 6.5h.01" />
+                  </svg>
+                </span>
+                <h3>Browser Extension</h3>
+              </div>
+              <p class="card-desc">
+                Click the icon on any page and axe-core runs against the live
+                DOM. Violations arrive ranked by impact, each with the passing
+                hex color, aria-label, or alt text already computed &mdash; plus
+                one-click copy and a show-on-page highlight.
+              </p>
+
+              <div class="browser" aria-hidden="true">
+                <div class="browser-bar">
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                  <span class="browser-url">example.com/pricing</span>
+                </div>
+                <div class="browser-body">
+                  <div class="page-preview">
+                    <div class="sk sk-title"></div>
+                    <div class="sk"></div>
+                    <div class="sk sk-short"></div>
+                    <div class="flagged">
+                      <span>Plans start at $9</span>
+                      <span class="flag-tag">color-contrast</span>
+                    </div>
+                    <div class="sk"></div>
+                    <div class="sk sk-short"></div>
+                  </div>
+                  <div class="popup">
+                    <div class="popup-head">
+                      <span class="popup-brand">A11yMate</span>
+                      <span class="popup-count">3 issues</span>
+                    </div>
+                    <div class="popup-card">
+                      <div class="popup-row">
+                        <span class="sev">serious</span>
+                        <span class="popup-rule">color-contrast</span>
+                      </div>
+                      <p class="popup-msg">
+                        Contrast 2.85:1. Nearest passing color on #ffffff:
+                      </p>
+                      <pre class="popup-code"><span class="del">- color: #999999;</span><span class="add">+ color: #767676;</span></pre>
+                      <div class="popup-actions">
+                        <span class="mock-btn">Copy fix</span>
+                        <span class="mock-link">Show on page</span>
+                      </div>
+                    </div>
+                    <div class="popup-card">
+                      <div class="popup-row">
+                        <span class="sev">moderate</span>
+                        <span class="popup-rule">button-name</span>
+                      </div>
+                      <p class="popup-msg">
+                        Icon-only button has no accessible name.
+                      </p>
+                      <pre class="popup-code"><span class="add">+ aria-label="Open cart"</span></pre>
+                    </div>
+                    <div class="popup-foot">WCAG 1.4.3 &middot; activeTab only</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Local CLI -->
+            <article class="card card-cli" id="cli">
+              <div class="card-head">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m4 17 6-6-6-6" />
+                    <path d="M12 19h8" />
+                  </svg>
+                </span>
+                <h3>Local CLI</h3>
+              </div>
+              <p class="card-desc">
+                Point it at a folder. HTML is parsed with parse5, JSX and TSX
+                with the TypeScript compiler AST &mdash; real parsers, not
+                regex. Output prints fixes inline or writes Markdown and JSON
+                reports.
+              </p>
+
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <span class="term-title">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                    ~/projects/shop
+                  </span>
+                  <span>zsh</span>
+                </div>
+                <pre class="terminal-body"><span class="t-prompt">$</span> <span class="t-cmd">npx a11y-mate scan ./src</span>
+
+<span class="t-err">error</span>  <span class="t-rule">img-alt</span>  <span class="t-file">src/Hero.tsx:14</span>
+  <span class="t-dim">before</span>  <span class="t-before">&lt;img src="/hero.png" /&gt;</span>
+  <span class="t-dim">after</span>   <span class="t-after">&lt;img src="/hero.png"</span>
+          <span class="t-after">alt="Describe the image purpose" /&gt;</span>
+
+<span class="t-warn">warn</span>   <span class="t-rule">inline-contrast</span>  <span class="t-file">src/Card.tsx:22</span>
+  <span class="t-dim">before</span>  <span class="t-before">color: #999999;</span>
+  <span class="t-dim">after</span>   <span class="t-after">color: #767676;  /* 4.54:1 */</span>
+
+<span class="t-ok">12 errors, 4 warnings</span>  <span class="t-dim">&middot; 0 requests sent</span></pre>
+              </div>
+            </article>
+
+            <!-- Privacy & Zero Cost -->
+            <article class="card card-privacy" id="privacy">
+              <div class="privacy-copy">
+                <div class="card-head">
+                  <span class="icon-tile" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <h3>Privacy &amp; Zero Cost</h3>
+                </div>
+                <p>
+                  All analysis happens in your browser's RAM or on your machine.
+                  There is no server, no database, and no API bill &mdash; so
+                  there is nothing to leak, meter, or shut down.
+                </p>
+              </div>
+
+              <ul class="privacy-list">
+                <li>
+                  <span class="privacy-term">100% local</span>
+                  <span class="privacy-desc"
+                    >Zero network requests, no telemetry, no accounts. The
+                    extension only touches the active tab when you click it.</span
+                  >
+                </li>
+                <li>
+                  <span class="privacy-term">AST-based</span>
+                  <span class="privacy-desc"
+                    >HTML via parse5, JSX and TSX via the TypeScript compiler
+                    AST. Fixes land on the right element, not a regex guess.</span
+                  >
+                </li>
+                <li>
+                  <span class="privacy-term">MIT License</span>
+                  <span class="privacy-desc"
+                    >Free to use at work, fork, modify, and redistribute.
+                    Attribution appreciated, not required.</span
+                  >
+                </li>
+                <li>
+                  <span class="privacy-term">$0 to run</span>
+                  <span class="privacy-desc"
+                    >No server, no database, no API bill. This page itself is
+                    static HTML hosted on GitHub Pages.</span
+                  >
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           Quickstart
+           ============================================================ -->
+      <section
+        class="quickstart"
+        id="quickstart"
+        aria-labelledby="quickstart-title"
+      >
+        <div class="container">
+          <div class="section-head">
+            <p class="section-label">Quickstart</p>
+            <h2 id="quickstart-title">Use it in 2 minutes</h2>
+            <p>
+              Pick your surface. No account, no API key, no configuration file
+              required.
+            </p>
+          </div>
+
+          <div class="tabs">
+            <div
+              class="tablist"
+              role="tablist"
+              aria-label="Ways to run A11yMate"
+            >
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id="tab-cli"
+                aria-selected="true"
+                aria-controls="panel-cli"
+                tabindex="0"
+              >
+                CLI
+              </button>
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id="tab-extension"
+                aria-selected="false"
+                aria-controls="panel-extension"
+                tabindex="-1"
+              >
+                Browser Extension
+              </button>
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id="tab-action"
+                aria-selected="false"
+                aria-controls="panel-action"
+                tabindex="-1"
+              >
+                GitHub Action
+              </button>
+            </div>
+
+            <!-- CLI panel -->
+            <div
+              class="tab-panel"
+              id="panel-cli"
+              role="tabpanel"
+              aria-labelledby="tab-cli"
+              tabindex="0"
+            >
+              <div class="code-head">
+                <span class="code-file">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 17 6-6-6-6" />
+                    <path d="M12 19h8" />
+                  </svg>
+                  terminal
+                </span>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy="code-cli"
+                  aria-label="Copy CLI commands"
+                >
+                  <svg
+                    class="icon-default"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg
+                    class="icon-done"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                  <span class="label-default">Copy</span>
+                  <span class="label-done">Copied</span>
+                </button>
+              </div>
+              <pre class="code-block"><code id="code-cli"><span class="tok-comment"># Scan a folder and print fixes to your terminal</span>
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-mate</span> scan <span class="tok-string">./src</span>
+
+<span class="tok-comment"># Write a shareable Markdown or JSON report</span>
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-mate</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--format</span> md <span class="tok-flag">--output</span> a11y-report.md
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-mate</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--format</span> json <span class="tok-flag">--output</span> a11y-report.json
+
+<span class="tok-comment"># Fail CI on errors (add --strict to fail on warnings too)</span>
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-mate</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--strict</span>
+
+<span class="tok-comment"># List every built-in rule</span>
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-mate</span> rules</code></pre>
+              <div class="tab-notes">
+                <p>
+                  Requires Node 20 or newer. Zero install &mdash; npx fetches the
+                  package and runs it locally. A full example output is in the
+                  <a href="sample-report.md">sample report</a>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Extension panel -->
+            <div
+              class="tab-panel"
+              id="panel-extension"
+              role="tabpanel"
+              aria-labelledby="tab-extension"
+              tabindex="0"
+              hidden
+            >
+              <div class="code-head">
+                <span class="code-file">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 17 6-6-6-6" />
+                    <path d="M12 19h8" />
+                  </svg>
+                  build from source
+                </span>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy="code-extension"
+                  aria-label="Copy extension build commands"
+                >
+                  <svg
+                    class="icon-default"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg
+                    class="icon-done"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                  <span class="label-default">Copy</span>
+                  <span class="label-done">Copied</span>
+                </button>
+              </div>
+              <pre class="code-block"><code id="code-extension"><span class="tok-bin">git</span> clone https://github.com/Antarezz-382/a11y-mate
+<span class="tok-bin">cd</span> a11y-mate
+<span class="tok-bin">pnpm</span> install <span class="tok-punc">&amp;&amp;</span> <span class="tok-bin">pnpm</span> build</code></pre>
+              <div class="tab-notes">
+                <ol class="steps">
+                  <li>
+                    Open <code>chrome://extensions</code> (or
+                    <code>edge://extensions</code>) and enable Developer mode.
+                  </li>
+                  <li>
+                    Click <strong>Load unpacked</strong> and select
+                    <code>packages/extension/dist</code>.
+                  </li>
+                  <li>
+                    Open any page, click the A11yMate icon, and copy the fix.
+                    Firefox MV3 support is planned.
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- GitHub Action panel -->
+            <div
+              class="tab-panel"
+              id="panel-action"
+              role="tabpanel"
+              aria-labelledby="tab-action"
+              tabindex="0"
+              hidden
+            >
+              <div class="code-head">
+                <span class="code-file">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 3v5h5" />
+                  </svg>
+                  .github/workflows/a11y.yml
+                </span>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy="code-action"
+                  aria-label="Copy GitHub Actions workflow"
+                >
+                  <svg
+                    class="icon-default"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg
+                    class="icon-done"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                  <span class="label-default">Copy</span>
+                  <span class="label-done">Copied</span>
+                </button>
+              </div>
+              <pre class="code-block"><code id="code-action"><span class="tok-key">name:</span> <span class="tok-string">Accessibility audit</span>
+<span class="tok-key">on:</span> <span class="tok-punc">[</span><span class="tok-value">pull_request</span><span class="tok-punc">]</span>
+<span class="tok-key">jobs:</span>
+  <span class="tok-key">a11y:</span>
+    <span class="tok-key">runs-on:</span> <span class="tok-string">ubuntu-latest</span>
+    <span class="tok-key">steps:</span>
+      <span class="tok-punc">-</span> <span class="tok-key">uses:</span> <span class="tok-string">actions/checkout@v4</span>
+      <span class="tok-punc">-</span> <span class="tok-key">uses:</span> <span class="tok-string">actions/setup-node@v4</span>
+        <span class="tok-key">with:</span>
+          <span class="tok-key">node-version:</span> <span class="tok-value">20</span>
+      <span class="tok-punc">-</span> <span class="tok-key">name:</span> <span class="tok-string">Scan and write a Markdown report</span>
+        <span class="tok-key">run:</span> <span class="tok-string">npx a11y-mate scan ./src --strict --format md --output a11y-report.md</span>
+      <span class="tok-punc">-</span> <span class="tok-key">uses:</span> <span class="tok-string">actions/upload-artifact@v4</span>
+        <span class="tok-key">with:</span>
+          <span class="tok-key">name:</span> <span class="tok-string">a11y-report</span>
+          <span class="tok-key">path:</span> <span class="tok-string">a11y-report.md</span></code></pre>
+              <div class="tab-notes">
+                <p>
+                  The CLI exits with code 1 on errors when
+                  <code>--strict</code> is set, so the pull request check fails
+                  and the report is uploaded as a build artifact. No external
+                  service or token is involved.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         Footer
+         ============================================================ -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="A11yMate home">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <path d="M8 16.5 12 7.5l4 9" />
+                <path d="M9.6 13.5h4.8" />
+              </svg>
+              <span class="brand-name">A11yMate</span>
+            </a>
+            <p>
+              Accessibility audit that hands you the fix, not just the error.
+              Sponsorship funds new rules, Firefox support, and maintenance
+              &mdash; never server costs.
+            </p>
+          </div>
+
+          <ul class="footer-links">
+            <li>
+              <a
+                href="https://github.com/Antarezz-382/a11y-mate"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub repository
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="sample-report.md">Sample report</a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Antarezz-382/a11y-mate/blob/main/SPONSOR.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Sponsor the project
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-bottom">
+          <ul class="footer-meta" aria-label="License and compliance">
+            <li>MIT License</li>
+            <li>WCAG 2.2 AA</li>
+            <li>100% local</li>
+            <li>No tracking on this page</li>
+          </ul>
+          <span>Built with plain HTML, CSS, and JavaScript.</span>
+        </div>
       </div>
-      <div class="card">
-        <h3>⌨️ Local CLI</h3>
-        <p><code>npx a11y-mate scan ./src</code> audits HTML/JSX/TSX with real parsers and writes Markdown/JSON reports. Zero network requests.</p>
-      </div>
-      <div class="card">
-        <h3>💸 Free forever</h3>
-        <p>No server, no database, no API bill. Everything runs in your browser or on your machine. Sponsorship funds improvements, not survival.</p>
-      </div>
-    </div>
-
-    <h2>Use it in 2 minutes</h2>
-    <pre><code># Scan your project — nothing leaves your machine
-npx a11y-mate scan ./src
-
-# Shareable report for your team or client
-npx a11y-mate scan ./src --format md --output a11y-report.md
-
-# CI mode: exit 1 on errors (--strict: on warnings too)
-npx a11y-mate scan ./src --strict</code></pre>
-
-    <p>Example finding — notice it gives you the <em>solution</em>:</p>
-    <pre><code><span class="bad">✖ error  img-alt 5:3</span> — &lt;img&gt; is missing an alt attribute.
-  before: &lt;img src="hero.png"&gt;
-  after:  <span class="good">&lt;img src="hero.png" alt="Describe the image purpose"&gt;</span>
-
-<span class="bad">⚠ warning  inline-contrast 19:5</span> — contrast 2.85:1, below 4.5:1.
-  before: color: #999999; background-color: #ffffff;
-  after:  <span class="good">color: #767676; background-color: #ffffff; /* 4.54:1 ✓ */</span></code></pre>
-
-    <h2>Install the extension (load unpacked)</h2>
-    <pre><code>git clone https://github.com/Antarezz-382/a11y-mate
-cd a11y-mate && pnpm install && pnpm build</code></pre>
-    <p>Then open <code>chrome://extensions</code> → enable <strong>Developer mode</strong> →
-      <strong>Load unpacked</strong> → select <code>packages/extension/dist</code>.
-      Open any website and click the A11yMate icon.</p>
-
-    <h2>Honest coverage note</h2>
-    <p>Automated checks catch roughly <strong>30–40% of accessibility issues</strong>. A11yMate
-      accelerates the mechanical part of WCAG compliance — always also test with a keyboard and
-      a screen reader. See the <a href="sample-report.md">sample report</a> generated from our
-      demo files.</p>
-
-    <a class="cta" href="https://github.com/Antarezz-382/a11y-mate">View on GitHub →</a>
-
-    <footer>
-      MIT © 2026 A11yMate contributors · No tracking on this page ·
-      <a href="https://github.com/Antarezz-382/a11y-mate/blob/main/SPONSOR.md">Sponsor the project 💜</a>
     </footer>
-  </main>
-</body>
+
+    <div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ------------------------------------------------------------
+           Sticky header: subtle backdrop blur on scroll
+           ------------------------------------------------------------ */
+        var header = document.getElementById('site-header');
+
+        function updateHeader() {
+          if (window.scrollY > 8) {
+            header.classList.add('is-scrolled');
+          } else {
+            header.classList.remove('is-scrolled');
+          }
+        }
+
+        updateHeader();
+        window.addEventListener('scroll', updateHeader, { passive: true });
+
+        /* ------------------------------------------------------------
+           Clipboard helpers
+           ------------------------------------------------------------ */
+        var statusEl = document.getElementById('copy-status');
+
+        function announce(message) {
+          if (!statusEl) return;
+          statusEl.textContent = '';
+          window.setTimeout(function () {
+            statusEl.textContent = message;
+          }, 20);
+        }
+
+        function copyText(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+          }
+          return new Promise(function (resolve, reject) {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-9999px';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try {
+              if (document.execCommand('copy')) {
+                resolve();
+              } else {
+                reject(new Error('Copy command failed'));
+              }
+            } catch (err) {
+              reject(err);
+            } finally {
+              document.body.removeChild(area);
+            }
+          });
+        }
+
+        var copyTimers = new WeakMap();
+
+        document.querySelectorAll('[data-copy], [data-copy-text]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy-text');
+            if (!text) {
+              var target = document.getElementById(btn.getAttribute('data-copy'));
+              text = target ? target.textContent : '';
+            }
+            if (!text) return;
+
+            copyText(text)
+              .then(function () {
+                btn.classList.add('is-copied');
+                announce('Copied to clipboard');
+                var existing = copyTimers.get(btn);
+                if (existing) window.clearTimeout(existing);
+                var timer = window.setTimeout(function () {
+                  btn.classList.remove('is-copied');
+                  copyTimers.delete(btn);
+                }, 2200);
+                copyTimers.set(btn, timer);
+              })
+              .catch(function () {
+                announce('Could not copy automatically. Select the text and copy manually.');
+              });
+          });
+        });
+
+        /* ------------------------------------------------------------
+           Accessible tabs (click + arrow / Home / End keys)
+           ------------------------------------------------------------ */
+        var tablist = document.querySelector('[role="tablist"]');
+        if (tablist) {
+          var tabs = Array.prototype.slice.call(
+            tablist.querySelectorAll('[role="tab"]')
+          );
+
+          function selectTab(tab, moveFocus) {
+            tabs.forEach(function (t) {
+              var selected = t === tab;
+              t.setAttribute('aria-selected', selected ? 'true' : 'false');
+              t.tabIndex = selected ? 0 : -1;
+              var panel = document.getElementById(t.getAttribute('aria-controls'));
+              if (panel) panel.hidden = !selected;
+            });
+            if (moveFocus) tab.focus();
+          }
+
+          tabs.forEach(function (tab, index) {
+            tab.addEventListener('click', function () {
+              selectTab(tab, false);
+            });
+
+            tab.addEventListener('keydown', function (event) {
+              var nextIndex = null;
+              if (event.key === 'ArrowRight') {
+                nextIndex = (index + 1) % tabs.length;
+              } else if (event.key === 'ArrowLeft') {
+                nextIndex = (index - 1 + tabs.length) % tabs.length;
+              } else if (event.key === 'Home') {
+                nextIndex = 0;
+              } else if (event.key === 'End') {
+                nextIndex = tabs.length - 1;
+              }
+              if (nextIndex !== null) {
+                event.preventDefault();
+                selectTab(tabs[nextIndex], true);
+              }
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>
