@@ -8,15 +8,15 @@
 
 ## Summary by rule
 
-| Rule | Severity | WCAG | Count |
-| --- | --- | --- | --- |
-| `button-name` | error | 4.1.2 | 3 |
-| `form-label` | error | 1.3.1, 3.3.2, 4.1.2 | 3 |
-| `html-lang` | error | 3.1.1 | 1 |
-| `img-alt` | error | 1.1.1 | 4 |
-| `inline-contrast` | warning | 1.4.3 | 3 |
-| `link-name` | error | 2.4.4, 4.1.2 | 1 |
-| `positive-tabindex` | warning | 2.4.3 | 1 |
+| Rule                | Severity | WCAG                | Count |
+| ------------------- | -------- | ------------------- | ----- |
+| `button-name`       | error    | 4.1.2               | 3     |
+| `form-label`        | error    | 1.3.1, 3.3.2, 4.1.2 | 3     |
+| `html-lang`         | error    | 3.1.1               | 1     |
+| `img-alt`           | error    | 1.1.1               | 4     |
+| `inline-contrast`   | warning  | 1.4.3               | 3     |
+| `link-name`         | error    | 2.4.4, 4.1.2        | 1     |
+| `positive-tabindex` | warning  | 2.4.3               | 1     |
 
 ## Findings
 
@@ -29,7 +29,7 @@
 WCAG 3.1.1 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/html-has-lang)
 
 ```html
-<html>
+<html></html>
 ```
 
 **Suggested fix** — Set the page language, e.g. lang="en" or lang="id".
@@ -37,15 +37,14 @@ WCAG 3.1.1 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/html
 Before:
 
 ```html
-<html>
+<html></html>
 ```
 
 After:
 
 ```html
-<html lang="en">
+<html lang="en"></html>
 ```
-
 
 #### 🔴 `img-alt` — error (line 9, column 5)
 
@@ -54,7 +53,7 @@ After:
 WCAG 1.1.1 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/image-alt)
 
 ```html
-<img src="logo.png">
+<img src="logo.png" />
 ```
 
 **Suggested fix** — Add alt text that conveys the purpose of the image.
@@ -62,15 +61,14 @@ WCAG 1.1.1 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/imag
 Before:
 
 ```html
-<img src="logo.png">
+<img src="logo.png" />
 ```
 
 After:
 
 ```html
-<img src="logo.png" alt="Describe the image purpose">
+<img src="logo.png" alt="Describe the image purpose" />
 ```
-
 
 #### 🔴 `link-name` — error (line 11, column 7)
 
@@ -87,15 +85,14 @@ WCAG 2.4.4, 4.1.2 · [Why this matters](https://dequeuniversity.com/rules/axe/4.
 Before:
 
 ```html
-<a href="/pricing">
+<a href="/pricing"></a>
 ```
 
 After:
 
 ```html
-<a href="/pricing" aria-label="Describe the link destination">
+<a href="/pricing" aria-label="Describe the link destination"></a>
 ```
-
 
 #### 🔴 `img-alt` — error (line 18, column 5)
 
@@ -104,7 +101,7 @@ After:
 WCAG 1.1.1 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/image-alt)
 
 ```html
-<img src="hero.jpg">
+<img src="hero.jpg" />
 ```
 
 **Suggested fix** — Add alt text that conveys the purpose of the image.
@@ -112,15 +109,14 @@ WCAG 1.1.1 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/imag
 Before:
 
 ```html
-<img src="hero.jpg">
+<img src="hero.jpg" />
 ```
 
 After:
 
 ```html
-<img src="hero.jpg" alt="Describe the image purpose">
+<img src="hero.jpg" alt="Describe the image purpose" />
 ```
-
 
 #### 🟡 `inline-contrast` — warning (line 19, column 5)
 
@@ -130,8 +126,8 @@ WCAG 1.4.3 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/colo
 
 ```html
 <p style="color: #999999; background-color: #ffffff;">
-      This gray-on-white text fails WCAG AA contrast.
-    </p>
+  This gray-on-white text fails WCAG AA contrast.
+</p>
 ```
 
 **Suggested fix** — Replace the text color with #767676 (ratio 4.54:1 — passes WCAG AA (4.5:1)).
@@ -139,15 +135,16 @@ WCAG 1.4.3 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/colo
 Before:
 
 ```css
-color: #999999; background-color: #ffffff; /* 2.84:1 — fails */
+color: #999999;
+background-color: #ffffff; /* 2.84:1 — fails */
 ```
 
 After:
 
 ```css
-color: #767676; background-color: #ffffff; /* 4.54:1 */
+color: #767676;
+background-color: #ffffff; /* 4.54:1 */
 ```
-
 
 #### 🟡 `inline-contrast` — warning (line 22, column 5)
 
@@ -157,8 +154,8 @@ WCAG 1.4.3 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/colo
 
 ```html
 <p style="color: #aaaaaa; background-color: #ffffff; font-size: 26px;">
-      Large text has a lower bar (3:1) but this still fails.
-    </p>
+  Large text has a lower bar (3:1) but this still fails.
+</p>
 ```
 
 **Suggested fix** — Replace the text color with #949494 (ratio 3.03:1 — passes WCAG AA (3:1)).
@@ -166,15 +163,16 @@ WCAG 1.4.3 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/colo
 Before:
 
 ```css
-color: #aaaaaa; background-color: #ffffff; /* 2.32:1 — fails */
+color: #aaaaaa;
+background-color: #ffffff; /* 2.32:1 — fails */
 ```
 
 After:
 
 ```css
-color: #949494; background-color: #ffffff; /* 3.03:1 */
+color: #949494;
+background-color: #ffffff; /* 3.03:1 */
 ```
-
 
 #### 🔴 `form-label` — error (line 27, column 7)
 
@@ -183,7 +181,7 @@ color: #949494; background-color: #ffffff; /* 3.03:1 */
 WCAG 1.3.1, 3.3.2, 4.1.2 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/label)
 
 ```html
-<input type="text" placeholder="Your name">
+<input type="text" placeholder="Your name" />
 ```
 
 **Suggested fix** — Prefer a visible <label for="...">; aria-label is the quick fix.
@@ -191,15 +189,14 @@ WCAG 1.3.1, 3.3.2, 4.1.2 · [Why this matters](https://dequeuniversity.com/rules
 Before:
 
 ```html
-<input type="text" placeholder="Your name">
+<input type="text" placeholder="Your name" />
 ```
 
 After:
 
 ```html
-<input type="text" placeholder="Your name" aria-label="Describe this field">
+<input type="text" placeholder="Your name" aria-label="Describe this field" />
 ```
-
 
 #### 🔴 `form-label` — error (line 28, column 7)
 
@@ -208,7 +205,7 @@ After:
 WCAG 1.3.1, 3.3.2, 4.1.2 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/label)
 
 ```html
-<input type="email" placeholder="Email address">
+<input type="email" placeholder="Email address" />
 ```
 
 **Suggested fix** — Prefer a visible <label for="...">; aria-label is the quick fix.
@@ -216,15 +213,18 @@ WCAG 1.3.1, 3.3.2, 4.1.2 · [Why this matters](https://dequeuniversity.com/rules
 Before:
 
 ```html
-<input type="email" placeholder="Email address">
+<input type="email" placeholder="Email address" />
 ```
 
 After:
 
 ```html
-<input type="email" placeholder="Email address" aria-label="Describe this field">
+<input
+  type="email"
+  placeholder="Email address"
+  aria-label="Describe this field"
+/>
 ```
-
 
 #### 🔴 `button-name` — error (line 29, column 7)
 
@@ -241,15 +241,14 @@ WCAG 4.1.2 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/butt
 Before:
 
 ```html
-<button>
+<button></button>
 ```
 
 After:
 
 ```html
-<button aria-label="Describe the action">
+<button aria-label="Describe the action"></button>
 ```
-
 
 #### 🟡 `positive-tabindex` — warning (line 32, column 5)
 
@@ -259,8 +258,8 @@ WCAG 2.4.3 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/tabi
 
 ```html
 <div tabindex="3" class="card">
-      <button><img src="cart.svg"></button>
-    </div>
+  <button><img src="cart.svg" /></button>
+</div>
 ```
 
 **Suggested fix** — Use tabindex="0" so focus follows DOM order.
@@ -268,15 +267,14 @@ WCAG 2.4.3 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/tabi
 Before:
 
 ```html
-<div tabindex="3" class="card">
+<div tabindex="3" class="card"></div>
 ```
 
 After:
 
 ```html
-<div tabindex="0" class="card">
+<div tabindex="0" class="card"></div>
 ```
-
 
 #### 🔴 `button-name` — error (line 33, column 7)
 
@@ -285,7 +283,7 @@ After:
 WCAG 4.1.2 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/button-name)
 
 ```html
-<button><img src="cart.svg"></button>
+<button><img src="cart.svg" /></button>
 ```
 
 **Suggested fix** — Name the button after the action it performs, e.g. "Close dialog".
@@ -293,15 +291,14 @@ WCAG 4.1.2 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/butt
 Before:
 
 ```html
-<button>
+<button></button>
 ```
 
 After:
 
 ```html
-<button aria-label="Describe the action">
+<button aria-label="Describe the action"></button>
 ```
-
 
 #### 🔴 `img-alt` — error (line 33, column 15)
 
@@ -310,7 +307,7 @@ After:
 WCAG 1.1.1 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/image-alt)
 
 ```html
-<img src="cart.svg">
+<img src="cart.svg" />
 ```
 
 **Suggested fix** — Add alt text that conveys the purpose of the image.
@@ -318,15 +315,14 @@ WCAG 1.1.1 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/imag
 Before:
 
 ```html
-<img src="cart.svg">
+<img src="cart.svg" />
 ```
 
 After:
 
 ```html
-<img src="cart.svg" alt="Describe the image purpose">
+<img src="cart.svg" alt="Describe the image purpose" />
 ```
-
 
 ### 📄 `examples/components/Card.tsx`
 
@@ -351,9 +347,12 @@ Before:
 After:
 
 ```jsx
-<input type="email" placeholder="Email address" aria-label="Describe this field" />
+<input
+  type="email"
+  placeholder="Email address"
+  aria-label="Describe this field"
+/>
 ```
-
 
 ### 📄 `examples/components/Hero.jsx`
 
@@ -381,7 +380,6 @@ After:
 <img src="/hero.jpg" alt="Describe the image purpose" />
 ```
 
-
 #### 🟡 `inline-contrast` — warning (line 5, column 7)
 
 Inline text contrast is 2.32:1, below the WCAG AA minimum of 4.5:1.
@@ -399,15 +397,16 @@ WCAG 1.4.3 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/colo
 Before:
 
 ```css
-color: #aaaaaa; background-color: #ffffff; /* 2.32:1 — fails */
+color: #aaaaaa;
+background-color: #ffffff; /* 2.32:1 — fails */
 ```
 
 After:
 
 ```css
-color: #767676; background-color: #ffffff; /* 4.54:1 */
+color: #767676;
+background-color: #ffffff; /* 4.54:1 */
 ```
-
 
 #### 🔴 `button-name` — error (line 8, column 7)
 
@@ -416,9 +415,10 @@ color: #767676; background-color: #ffffff; /* 4.54:1 */
 WCAG 4.1.2 · [Why this matters](https://dequeuniversity.com/rules/axe/4.10/button-name)
 
 ```html
-<button className="icon-btn" onClick={() => console.log('play')}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" />
-      </button>
+<button className="icon-btn" onClick="{()" ="">
+  console.log('play')}>
+  <svg viewBox="0 0 24 24" aria-hidden="true" />
+</button>
 ```
 
 **Suggested fix** — Name the button after the action it performs, e.g. "Close dialog".
@@ -434,7 +434,6 @@ After:
 ```jsx
 <button className="icon-btn" onClick={() => console.log('play')} aria-label="Describe the action">
 ```
-
 
 ---
 
