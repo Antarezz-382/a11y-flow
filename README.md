@@ -58,7 +58,7 @@ Example output:
 ### Browser extension (load unpacked)
 
 ```bash
-git clone https://github.com/Antarezz-382/a11yzone
+git clone https://github.com/Antarezz-382/a11y-zone
 cd a11yzone
 pnpm install && pnpm build
 ```
