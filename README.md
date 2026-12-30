@@ -20,7 +20,6 @@ A11yZone is a two-part developer tool:
 > Most audit tools tell you _what_ is broken. A11yZone tells you _what to type instead_.
 ![A11yZone live scan on its own docs page showing a WCAG violation and suggested fix](docs/assets/popup-demo.png)
 
-
 ## Use it in 2 minutes
 
 ### CLI (zero install)
@@ -69,7 +68,6 @@ pnpm install && pnpm build
 
 \* Firefox support is planned; the codebase is MV3 and Firefox-compatible in principle.
 
-
 ## What it checks
 
 ### CLI (static source analysis — real parsers, not regex)
@@ -95,21 +93,12 @@ highlighting, and one-click copy.
 > Honest note: automated tools catch roughly **30–40% of accessibility issues**.
 > A11yZone accelerates the mechanical part — always also test with a keyboard and a screen reader.
 
-
 ## Privacy
 
 - The CLI reads local files and writes local reports. **It makes zero network requests.**
 - The extension injects axe-core into the active tab **only when you click it**
   (`activeTab` + `scripting`, no host permissions, no background tracking).
 - No analytics, no telemetry, no accounts, no cookies. Verify it yourself — the code is small.
-
-## Why it's free forever
-
-All processing happens in your browser's RAM or on your machine. There is **no server, no
-database, no API bill**. Hosting this docs site costs $0 (GitHub Pages). That's the whole business
-model: useful tooling that can't bankrupt its maintainer.
-
----
 
 ## Repository layout
 
