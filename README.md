@@ -109,9 +109,6 @@ All processing happens in your browser's RAM or on your machine. There is **no s
 database, no API bill**. Hosting this docs site costs $0 (GitHub Pages). That's the whole business
 model: useful tooling that can't bankrupt its maintainer.
 
-If A11yZone saves you or your company time, please consider [sponsoring](SPONSOR.md) — it funds
-new rules, Firefox support and maintenance. 💜
-
 ---
 
 ## Repository layout
