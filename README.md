@@ -17,7 +17,8 @@ A11yFlow is a two-part developer tool:
 2. **Local CLI** — `npx a11y-flow scan ./src` audits your `.html`, `.jsx` and `.tsx` source files
    and writes a Markdown/JSON report. **No data ever leaves your machine.**
 
-> Most audit tools tell you *what* is broken. A11yFlow tells you *what to type instead*.
+> Most audit tools tell you _what_ is broken. A11yFlow tells you _what to type instead_.
+![A11yFlow live scan on its own docs page showing a WCAG violation and suggested fix](docs/assets/popup-demo.png)
 
 ---
 
@@ -77,15 +78,15 @@ pnpm install && pnpm build
 
 HTML is parsed with `parse5`; JSX/TSX with the TypeScript compiler AST.
 
-| Rule | Severity | WCAG | Fix it generates |
-| --- | --- | --- | --- |
-| `img-alt` | error | 1.1.1 | `alt="…"` insertion (respects decorative `alt=""`, `aria-hidden`, `role="presentation"`) |
-| `button-name` | error | 4.1.2 | `aria-label="…"` for icon-only buttons |
-| `link-name` | error | 2.4.4, 4.1.2 | `aria-label="…"` for icon-only links |
-| `form-label` | error | 1.3.1, 3.3.2, 4.1.2 | label association (`for`/`htmlFor`, wrapping `<label>`, `aria-label`) |
-| `html-lang` | error | 3.1.1 | `lang="…"` on `<html>` |
-| `inline-contrast` | warning | 1.4.3 | **computes the nearest passing hex color** (4.5:1 normal / 3:1 large text) |
-| `positive-tabindex` | warning | 2.4.3 | `tabindex="0"` replacement |
+| Rule                | Severity | WCAG                | Fix it generates                                                                         |
+| ------------------- | -------- | ------------------- | ---------------------------------------------------------------------------------------- |
+| `img-alt`           | error    | 1.1.1               | `alt="…"` insertion (respects decorative `alt=""`, `aria-hidden`, `role="presentation"`) |
+| `button-name`       | error    | 4.1.2               | `aria-label="…"` for icon-only buttons                                                   |
+| `link-name`         | error    | 2.4.4, 4.1.2        | `aria-label="…"` for icon-only links                                                     |
+| `form-label`        | error    | 1.3.1, 3.3.2, 4.1.2 | label association (`for`/`htmlFor`, wrapping `<label>`, `aria-label`)                    |
+| `html-lang`         | error    | 3.1.1               | `lang="…"` on `<html>`                                                                   |
+| `inline-contrast`   | warning  | 1.4.3               | **computes the nearest passing hex color** (4.5:1 normal / 3:1 large text)               |
+| `positive-tabindex` | warning  | 2.4.3               | `tabindex="0"` replacement                                                               |
 
 ### Extension (live DOM)
 
