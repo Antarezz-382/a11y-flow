@@ -1,4 +1,4 @@
-# ♿ A11yZone
+# A11yZone
 
 **Accessibility audit that hands you the fix, not just the error.**
 
@@ -20,9 +20,8 @@ A11yZone is a two-part developer tool:
 > Most audit tools tell you _what_ is broken. A11yZone tells you _what to type instead_.
 ![A11yZone live scan on its own docs page showing a WCAG violation and suggested fix](docs/assets/popup-demo.png)
 
----
 
-## ⚡ Use it in 2 minutes
+## Use it in 2 minutes
 
 ### CLI (zero install)
 
@@ -70,9 +69,8 @@ pnpm install && pnpm build
 
 \* Firefox support is planned; the codebase is MV3 and Firefox-compatible in principle.
 
----
 
-## 🧠 What it checks
+## What it checks
 
 ### CLI (static source analysis — real parsers, not regex)
 
@@ -94,19 +92,18 @@ The full **axe-core** rule set (WCAG 2.0/2.1/2.2 A & AA + best practices), with 
 fix layer on top: contrast math, attribute insertion, landmark suggestions, "Show on page"
 highlighting, and one-click copy.
 
-> ⚠️ Honest note: automated tools catch roughly **30–40% of accessibility issues**.
+> Honest note: automated tools catch roughly **30–40% of accessibility issues**.
 > A11yZone accelerates the mechanical part — always also test with a keyboard and a screen reader.
 
----
 
-## 🔒 Privacy
+## Privacy
 
 - The CLI reads local files and writes local reports. **It makes zero network requests.**
 - The extension injects axe-core into the active tab **only when you click it**
   (`activeTab` + `scripting`, no host permissions, no background tracking).
 - No analytics, no telemetry, no accounts, no cookies. Verify it yourself — the code is small.
 
-## 💸 Why it's free forever
+## Why it's free forever
 
 All processing happens in your browser's RAM or on your machine. There is **no server, no
 database, no API bill**. Hosting this docs site costs $0 (GitHub Pages). That's the whole business
@@ -117,7 +114,7 @@ new rules, Firefox support and maintenance. 💜
 
 ---
 
-## 🗂 Repository layout
+## Repository layout
 
 ```
 a11yzone/
@@ -130,7 +127,7 @@ a11yzone/
 └── scripts/         # Icon generator (dependency-free PNG encoder)
 ```
 
-## 🛠 Development
+## Development
 
 Requires Node ≥ 20 and pnpm ≥ 10.
 
@@ -142,7 +139,7 @@ pnpm demo          # scan examples/ → docs/sample-report.md
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a rule (it's ~30 lines + a test).
 
-## 🗺 Roadmap
+## Roadmap
 
 - [ ] Firefox MV3 build & AMO listing
 - [ ] Chrome Web Store listing
@@ -151,6 +148,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a rule (it's ~30 lines + a
 - [ ] Vue SFC support
 - [ ] GitHub Action wrapper
 
-## 📄 License
+## License
 
 [MIT](LICENSE) — use it at work, fork it, ship it. Attribution appreciated, not required.
