@@ -1,4 +1,4 @@
-﻿import pc from 'picocolors';
+import pc from 'picocolors';
 import { RULES } from '@a11yzone/core';
 import type { Finding } from '@a11yzone/core';
 import { summarize } from '../scan.js';

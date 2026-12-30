@@ -1,4 +1,4 @@
-﻿# ♿ A11yZone
+# ♿ A11yZone
 
 **Accessibility audit that hands you the fix, not just the error.**
 

@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { enrichAxeViolation } from '@a11yzone/core';
 import type { EnrichedViolation, Impact } from '@a11yzone/core';
 import { classifyScanError, errorMessageOf, scanActiveTab } from './scan.js';

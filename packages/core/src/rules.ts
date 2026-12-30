@@ -1,4 +1,4 @@
-﻿import type { FixSuggestion, RuleMeta } from './types.js';
+import type { FixSuggestion, RuleMeta } from './types.js';
 import {
   contrastRatio,
   formatHex,

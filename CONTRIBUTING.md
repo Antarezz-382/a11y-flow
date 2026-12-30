@@ -1,4 +1,4 @@
-﻿# Contributing to A11yZone
+# Contributing to A11yZone
 
 Thanks for helping make the web more accessible! ♿
 

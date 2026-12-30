@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { parseHtml } from '../src/parsers/html.js';
 import { runChecks } from '../src/checks.js';
 import { summarize } from '../src/scan.js';

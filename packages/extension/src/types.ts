@@ -1,4 +1,4 @@
-﻿import type { AxeViolationLike } from '@a11yzone/core';
+import type { AxeViolationLike } from '@a11yzone/core';
 
 /**
  * A non-fatal problem that happened while axe-core inspected a same-document or

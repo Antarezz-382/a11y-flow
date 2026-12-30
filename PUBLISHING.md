@@ -1,4 +1,4 @@
-﻿# 🚀 Publishing checklist
+# 🚀 Publishing checklist
 
 Everything below is a one-time setup. Total cash cost: **$5** (Chrome Web Store developer
 registration, once per lifetime). npm, GitHub, GitHub Pages and Firefox AMO are free.

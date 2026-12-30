@@ -1,4 +1,4 @@
-﻿# 💜 Sponsor A11yZone
+# 💜 Sponsor A11yZone
 
 A11yZone is **100% free and open-source**. No paywalls, no "pro" tier, no tracking.
 

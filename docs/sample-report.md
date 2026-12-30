@@ -1,4 +1,4 @@
-﻿# A11yZone Accessibility Report
+# A11yZone Accessibility Report
 
 - **Target:** `examples`
 - **Generated:** 2026-12-29T04:31:09.336Z

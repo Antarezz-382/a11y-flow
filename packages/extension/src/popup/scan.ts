@@ -1,4 +1,4 @@
-﻿import type { AxeRunResult, IframeNotice } from '../types.js';
+import type { AxeRunResult, IframeNotice } from '../types.js';
 
 /**
  * Known non-fatal axe-core noise produced when it walks into third-party
