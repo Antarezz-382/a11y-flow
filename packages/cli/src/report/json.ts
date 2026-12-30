@@ -1,10 +1,10 @@
-import { summarize } from '../scan.js';
+﻿import { summarize } from '../scan.js';
 import type { ScanResult } from '../scan.js';
 
 export function renderJson(result: ScanResult, version: string): string {
   return JSON.stringify(
     {
-      tool: 'a11y-flow',
+      tool: 'a11yzone',
       version,
       generatedAt: new Date().toISOString(),
       target: result.target,

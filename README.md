@@ -1,4 +1,4 @@
-# ♿ A11yFlow
+﻿# ♿ A11yZone
 
 **Accessibility audit that hands you the fix, not just the error.**
 
@@ -8,17 +8,17 @@
 [![WCAG 2.2](https://img.shields.io/badge/WCAG-2.2%20AA-blue)](https://www.w3.org/TR/WCAG22/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-A11yFlow is a two-part developer tool:
+A11yZone is a two-part developer tool:
 
 1. **Browser extension** (Chrome / Edge / Firefox\*) — scans the page you're on with
    [axe-core](https://github.com/dequelabs/axe-core) and shows **ready-to-paste code fixes**:
    the exact passing hex color for a contrast failure, the exact `aria-label` to add, the exact
    `alt` attribute you're missing.
-2. **Local CLI** — `npx a11y-flow scan ./src` audits your `.html`, `.jsx` and `.tsx` source files
+2. **Local CLI** — `npx a11yzone scan ./src` audits your `.html`, `.jsx` and `.tsx` source files
    and writes a Markdown/JSON report. **No data ever leaves your machine.**
 
-> Most audit tools tell you _what_ is broken. A11yFlow tells you _what to type instead_.
-![A11yFlow live scan on its own docs page showing a WCAG violation and suggested fix](docs/assets/popup-demo.png)
+> Most audit tools tell you _what_ is broken. A11yZone tells you _what to type instead_.
+![A11yZone live scan on its own docs page showing a WCAG violation and suggested fix](docs/assets/popup-demo.png)
 
 ---
 
@@ -28,19 +28,19 @@ A11yFlow is a two-part developer tool:
 
 ```bash
 # Scan a project folder
-npx a11y-flow scan ./src
+npx a11yzone scan ./src
 
 # Shareable Markdown report
-npx a11y-flow scan ./src --format md --output a11y-report.md
+npx a11yzone scan ./src --format md --output a11y-report.md
 
 # Machine-readable JSON for CI
-npx a11y-flow scan ./src --format json --output a11y-report.json
+npx a11yzone scan ./src --format json --output a11y-report.json
 
 # Fail your pipeline on errors (add --strict to fail on warnings too)
-npx a11y-flow scan ./src --strict
+npx a11yzone scan ./src --strict
 
 # See every built-in rule
-npx a11y-flow rules
+npx a11yzone rules
 ```
 
 Example output:
@@ -58,15 +58,15 @@ Example output:
 ### Browser extension (load unpacked)
 
 ```bash
-git clone https://github.com/Antarezz-382/a11y-flow
-cd a11y-flow
+git clone https://github.com/Antarezz-382/a11yzone
+cd a11yzone
 pnpm install && pnpm build
 ```
 
 1. Open `chrome://extensions` (or `edge://extensions`)
 2. Enable **Developer mode**
 3. Click **Load unpacked** → select `packages/extension/dist`
-4. Open any website, click the A11yFlow icon → get violations **with copy-paste fixes**
+4. Open any website, click the A11yZone icon → get violations **with copy-paste fixes**
 
 \* Firefox support is planned; the codebase is MV3 and Firefox-compatible in principle.
 
@@ -90,12 +90,12 @@ HTML is parsed with `parse5`; JSX/TSX with the TypeScript compiler AST.
 
 ### Extension (live DOM)
 
-The full **axe-core** rule set (WCAG 2.0/2.1/2.2 A & AA + best practices), with A11yFlow's
+The full **axe-core** rule set (WCAG 2.0/2.1/2.2 A & AA + best practices), with A11yZone's
 fix layer on top: contrast math, attribute insertion, landmark suggestions, "Show on page"
 highlighting, and one-click copy.
 
 > ⚠️ Honest note: automated tools catch roughly **30–40% of accessibility issues**.
-> A11yFlow accelerates the mechanical part — always also test with a keyboard and a screen reader.
+> A11yZone accelerates the mechanical part — always also test with a keyboard and a screen reader.
 
 ---
 
@@ -112,7 +112,7 @@ All processing happens in your browser's RAM or on your machine. There is **no s
 database, no API bill**. Hosting this docs site costs $0 (GitHub Pages). That's the whole business
 model: useful tooling that can't bankrupt its maintainer.
 
-If A11yFlow saves you or your company time, please consider [sponsoring](SPONSOR.md) — it funds
+If A11yZone saves you or your company time, please consider [sponsoring](SPONSOR.md) — it funds
 new rules, Firefox support and maintenance. 💜
 
 ---
@@ -120,10 +120,10 @@ new rules, Firefox support and maintenance. 💜
 ## 🗂 Repository layout
 
 ```
-a11y-flow/
+a11yzone/
 ├── packages/
 │   ├── core/        # Shared: WCAG contrast math, rule metadata, fix-snippet builders
-│   ├── cli/         # npx a11y-flow — local scanner (parse5 + TypeScript AST)
+│   ├── cli/         # npx a11yzone — local scanner (parse5 + TypeScript AST)
 │   └── extension/   # MV3 extension — React popup + axe-core + fix layer
 ├── examples/        # Demo files with intentional issues (and a fixed version)
 ├── docs/            # Static docs site (GitHub Pages) + sample report

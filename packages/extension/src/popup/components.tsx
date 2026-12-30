@@ -1,5 +1,5 @@
-import { useState } from "react";
-import type { EnrichedNode, EnrichedViolation, Impact } from "@a11y-flow/core";
+﻿import { useState } from "react";
+import type { EnrichedNode, EnrichedViolation, Impact } from "@a11yzone/core";
 import type { IframeNotice } from "../types.js";
 import { highlightElement } from "./scan.js";
 

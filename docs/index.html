@@ -1,12 +1,12 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>A11yFlow</title>
+    <title>A11yZone</title>
     <meta
       name="description"
-      content="A11yFlow finds accessibility violations and hands you the exact code fix. Browser extension + local CLI. 100% local, zero server cost, MIT licensed."
+      content="A11yZone finds accessibility violations and hands you the exact code fix. Browser extension + local CLI. 100% local, zero server cost, MIT licensed."
     />
     <meta name="theme-color" content="#09090b" />
     <link rel="icon" href="icon1.png" type="image/png" />
@@ -1586,9 +1586,9 @@
          ============================================================ -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="A11yFlow home">
-          <img src="icon1.png" alt="A11yFlow logo" width="32" height="32" />
-          <span class="brand-name">A11yFlow</span>
+        <a class="brand" href="#top" aria-label="A11yZone home">
+          <img src="icon1.png" alt="A11yZone logo" width="32" height="32" />
+          <span class="brand-name">A11yZone</span>
         </a>
 
         <nav aria-label="Primary">
@@ -1599,7 +1599,7 @@
             <li>
               <a
                 class="nav-link"
-                href="https://github.com/Antarezz-382/a11y-flow"
+                href="https://github.com/Antarezz-382/a11yzone"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1637,7 +1637,7 @@
                 <span class="accent">the fix</span>, not just the error.
               </h1>
               <p class="hero-sub">
-               A11yFlow  scans your source or the page in your browser, pinpoints
+               A11yZone  scans your source or the page in your browser, pinpoints
                 the WCAG violation, and gives you the exact passing code to paste
                 in. Runs entirely on your machine.
               </p>
@@ -1660,7 +1660,7 @@
                 </a>
                 <a
                   class="btn btn-secondary"
-                  href="https://github.com/Antarezz-382/a11y-flow"
+                  href="https://github.com/Antarezz-382/a11yzone"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -1683,7 +1683,7 @@
 
               <div class="cmd-box">
                 <span class="cmd-prompt" aria-hidden="true">$</span>
-                <code id="hero-cmd">npx a11y-flow scan ./src</code>
+                <code id="hero-cmd">npx a11yzone scan ./src</code>
                 <button
                   class="copy-btn"
                   type="button"
@@ -1910,7 +1910,7 @@
                   </div>
                   <div class="popup">
                     <div class="popup-head">
-                      <span class="popup-brand">A11yFlow</span>
+                      <span class="popup-brand">A11yZone</span>
                       <span class="popup-count">3 issues</span>
                     </div>
                     <div class="popup-card">
@@ -1986,7 +1986,7 @@
                   </span>
                   <span>zsh</span>
                 </div>
-                <pre class="terminal-body"><span class="t-prompt">$</span> <span class="t-cmd">npx a11y-flow scan ./src</span>
+                <pre class="terminal-body"><span class="t-prompt">$</span> <span class="t-cmd">npx a11yzone scan ./src</span>
 
 <span class="t-err">error</span>  <span class="t-rule">img-alt</span>  <span class="t-file">src/Hero.tsx:14</span>
   <span class="t-dim">before</span>  <span class="t-before">&lt;img src="/hero.png" /&gt;</span>
@@ -2084,7 +2084,7 @@
             <div
               class="tablist"
               role="tablist"
-              aria-label="Ways to run A11yFlow"
+              aria-label="Ways to run A11yZone"
             >
               <button
                 class="tab"
@@ -2181,17 +2181,17 @@
                 </button>
               </div>
               <pre class="code-block"><code id="code-cli"><span class="tok-comment"># Scan a folder and print fixes to your terminal</span>
-<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-flow</span> scan <span class="tok-string">./src</span>
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11yzone</span> scan <span class="tok-string">./src</span>
 
 <span class="tok-comment"># Write a shareable Markdown or JSON report</span>
-<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-flow</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--format</span> md <span class="tok-flag">--output</span> a11y-report.md
-<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-flow</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--format</span> json <span class="tok-flag">--output</span> a11y-report.json
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11yzone</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--format</span> md <span class="tok-flag">--output</span> a11y-report.md
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11yzone</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--format</span> json <span class="tok-flag">--output</span> a11y-report.json
 
 <span class="tok-comment"># Fail CI on errors (add --strict to fail on warnings too)</span>
-<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-flow</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--strict</span>
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11yzone</span> scan <span class="tok-string">./src</span> <span class="tok-flag">--strict</span>
 
 <span class="tok-comment"># List every built-in rule</span>
-<span class="tok-bin">npx</span> <span class="tok-cmd">a11y-flow</span> rules</code></pre>
+<span class="tok-bin">npx</span> <span class="tok-cmd">a11yzone</span> rules</code></pre>
               <div class="tab-notes">
                 <p>
                   Requires Node 20 or newer. Zero install &mdash; npx fetches the
@@ -2261,8 +2261,8 @@
                   <span class="label-done">Copied</span>
                 </button>
               </div>
-              <pre class="code-block"><code id="code-extension"><span class="tok-bin">git</span> clone https://github.com/Antarezz-382/a11y-flow
-<span class="tok-bin">cd</span> a11y-flow
+              <pre class="code-block"><code id="code-extension"><span class="tok-bin">git</span> clone https://github.com/Antarezz-382/a11yzone
+<span class="tok-bin">cd</span> a11yzone
 <span class="tok-bin">pnpm</span> install <span class="tok-punc">&amp;&amp;</span> <span class="tok-bin">pnpm</span> build</code></pre>
               <div class="tab-notes">
                 <ol class="steps">
@@ -2275,7 +2275,7 @@
                     <code>packages/extension/dist</code>.
                   </li>
                   <li>
-                    Open any page, click the A11yFlow icon, and copy the fix.
+                    Open any page, click the A11yZone icon, and copy the fix.
                     Firefox MV3 support is planned.
                   </li>
                 </ol>
@@ -2353,7 +2353,7 @@
         <span class="tok-key">with:</span>
           <span class="tok-key">node-version:</span> <span class="tok-value">20</span>
       <span class="tok-punc">-</span> <span class="tok-key">name:</span> <span class="tok-string">Scan and write a Markdown report</span>
-        <span class="tok-key">run:</span> <span class="tok-string">npx a11y-flow scan ./src --strict --format md --output a11y-report.md</span>
+        <span class="tok-key">run:</span> <span class="tok-string">npx a11yzone scan ./src --strict --format md --output a11y-report.md</span>
       <span class="tok-punc">-</span> <span class="tok-key">uses:</span> <span class="tok-string">actions/upload-artifact@v4</span>
         <span class="tok-key">with:</span>
           <span class="tok-key">name:</span> <span class="tok-string">a11y-report</span>
@@ -2379,7 +2379,7 @@
       <div class="container">
         <div class="footer-top">
           <div class="footer-brand">
-            <a class="brand" href="#top" aria-label="A11yFlow home">
+            <a class="brand" href="#top" aria-label="A11yZone home">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -2393,7 +2393,7 @@
                 <path d="M8 16.5 12 7.5l4 9" />
                 <path d="M9.6 13.5h4.8" />
               </svg>
-              <span class="brand-name">A11yFlow</span>
+              <span class="brand-name">A11yZone</span>
             </a>
             <p>
               Accessibility audit that hands you the fix, not just the error.
@@ -2405,7 +2405,7 @@
           <ul class="footer-links">
             <li>
               <a
-                href="https://github.com/Antarezz-382/a11y-flow"
+                href="https://github.com/Antarezz-382/a11yzone"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -2429,7 +2429,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/Antarezz-382/a11y-flow/blob/main/SPONSOR.md"
+                href="https://github.com/Antarezz-382/a11yzone/blob/main/SPONSOR.md"
                 target="_blank"
                 rel="noopener noreferrer"
               >

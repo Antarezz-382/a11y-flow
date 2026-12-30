@@ -1,7 +1,7 @@
-import fg from 'fast-glob';
+﻿import fg from 'fast-glob';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import type { Finding, ScanSummary } from '@a11y-flow/core';
+import type { Finding, ScanSummary } from '@a11yzone/core';
 import { parseHtml } from './parsers/html.js';
 import { parseJsx } from './parsers/jsx.js';
 import { runChecks } from './checks.js';

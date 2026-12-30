@@ -1,6 +1,6 @@
-import pc from 'picocolors';
-import { RULES } from '@a11y-flow/core';
-import type { Finding } from '@a11y-flow/core';
+﻿import pc from 'picocolors';
+import { RULES } from '@a11yzone/core';
+import type { Finding } from '@a11yzone/core';
 import { summarize } from '../scan.js';
 import type { ScanResult } from '../scan.js';
 
@@ -25,14 +25,14 @@ function renderFinding(f: Finding): string {
 export function renderTerminal(result: ScanResult): string {
   const summary = summarize(result);
   const out: string[] = [];
-  out.push(pc.bold(pc.cyan('\nA11yFlow — accessibility scan')));
+  out.push(pc.bold(pc.cyan('\nA11yZone — accessibility scan')));
   out.push(pc.dim(`target: ${result.target} · ${result.filesScanned} file(s) · ${result.durationMs}ms\n`));
 
   if (result.findings.length === 0) {
     out.push(pc.green('✔ No issues found in scanned files.'));
     out.push(
       pc.dim(
-        'Note: static checks cover a subset of WCAG. Test with a screen reader and the A11yFlow browser extension too.',
+        'Note: static checks cover a subset of WCAG. Test with a screen reader and the A11yZone browser extension too.',
       ),
     );
   } else {

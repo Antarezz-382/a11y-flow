@@ -1,4 +1,4 @@
-# 🚀 Publishing checklist
+﻿# 🚀 Publishing checklist
 
 Everything below is a one-time setup. Total cash cost: **$5** (Chrome Web Store developer
 registration, once per lifetime). npm, GitHub, GitHub Pages and Firefox AMO are free.
@@ -6,8 +6,8 @@ registration, once per lifetime). npm, GitHub, GitHub Pages and Firefox AMO are 
 ## 1. GitHub repo
 
 ```bash
-cd a11y-flow
-git remote add origin git@github.com:<you>/a11y-flow.git
+cd a11yzone
+git remote add origin git@github.com:<you>/a11yzone.git
 git push -u origin main
 ```
 
@@ -16,11 +16,11 @@ Then replace every `Antarezz-382` / `Antarezz-382` placeholder in:
 
 - CI (`.github/workflows/ci.yml`) runs automatically on push.
 - **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / `docs`.
-  Your site: `https://<you>.github.io/a11y-flow/`.
+  Your site: `https://<you>.github.io/a11yzone/`.
 
 ## 2. npm (CLI)
 
-The name `a11y-flow` was **available** at the time of writing (checked against the registry).
+The name `a11yzone` was **available** at the time of writing (checked against the registry).
 
 ```bash
 npm login
@@ -29,10 +29,10 @@ pnpm build
 npm publish --access public
 ```
 
-Note: `@a11y-flow/core` is a workspace dependency bundled into `dist/index.js` at build time,
+Note: `@a11yzone/core` is a workspace dependency bundled into `dist/index.js` at build time,
 so the published CLI has no dependency on it. Verify with `npm pack --dry-run` first.
 
-Test from anywhere: `npx a11y-flow scan ./src`.
+Test from anywhere: `npx a11yzone scan ./src`.
 
 ## 3. Chrome Web Store (extension)
 
@@ -45,7 +45,7 @@ Test from anywhere: `npx a11y-flow scan ./src`.
 
 MV3 code is largely compatible; submit the same dist to https://addons.mozilla.org
 (free). Test `browser.*` vs `chrome.*` APIs first — Firefox supports both, but verify
-the `scripting.executeScript` flow on `about:debugging`.
+the `scripting.executeScript` zone on `about:debugging`.
 
 ## 5. Sponsorship
 
@@ -59,7 +59,7 @@ the `scripting.executeScript` flow on `about:debugging`.
 - Show, don't tell: post a 20-second screen recording of a contrast fix being copied.
 - Communities: r/webdev, r/accessibility, dev.to, Hashnode, X/LinkedIn,
   Discord/Slack developer communities (including Indonesian ones — ID-webdev, Kawan Lama).
-- Angle that works: *"Audit tools tell you what's broken. This one tells you what to type."*
+- Angle that works: _"Audit tools tell you what's broken. This one tells you what to type."_
 - Pitch Mozilla MOSS / accessibility funds once you have a few hundred users.
 
 ## Version bumps

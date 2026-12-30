@@ -1,4 +1,4 @@
-lockfileVersion: '9.0'
+﻿lockfileVersion: '9.0'
 
 settings:
   autoInstallPeers: true
@@ -23,7 +23,7 @@ importers:
 
   packages/cli:
     dependencies:
-      '@a11y-flow/core':
+      '@a11yzone/core':
         specifier: workspace:*
         version: link:../core
       commander:
@@ -63,7 +63,7 @@ importers:
 
   packages/extension:
     dependencies:
-      '@a11y-flow/core':
+      '@a11yzone/core':
         specifier: workspace:*
         version: link:../core
       axe-core:

@@ -1,8 +1,8 @@
-import { Command } from 'commander';
+﻿import { Command } from 'commander';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import pc from 'picocolors';
-import { RULES } from '@a11y-flow/core';
+import { RULES } from '@a11yzone/core';
 import { scanPath, summarize } from './scan.js';
 import { renderTerminal } from './report/terminal.js';
 import { renderMarkdown } from './report/markdown.js';
@@ -12,7 +12,7 @@ import pkg from '../package.json';
 const program = new Command();
 
 program
-  .name('a11y-flow')
+  .name('a11yzone')
   .description(
     'Scan local HTML/JSX/TSX for accessibility issues and get ready-to-paste fixes.\n100% offline — no data ever leaves your machine.',
   )
@@ -67,7 +67,7 @@ program
   .command('rules')
   .description('List all built-in rules')
   .action(() => {
-    console.log(pc.bold('\nA11yFlow built-in rules\n'));
+    console.log(pc.bold('\nA11yZone built-in rules\n'));
     for (const rule of Object.values(RULES)) {
       const badge = rule.severity === 'error' ? pc.red('error  ') : pc.yellow('warning');
       console.log(`${badge} ${pc.bold(rule.id)} ${pc.dim(`(WCAG ${rule.wcag.join(', ')})`)}`);
@@ -78,6 +78,6 @@ program
 
 program.parseAsync(process.argv).catch((error: unknown) => {
   const message = error instanceof Error ? error.message : String(error);
-  console.error(pc.red(`a11y-flow: ${message}`));
+  console.error(pc.red(`a11yzone: ${message}`));
   process.exitCode = 2;
 });

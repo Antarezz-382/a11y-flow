@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { enrichAxeViolation } from '@a11y-flow/core';
-import type { EnrichedViolation, Impact } from '@a11y-flow/core';
+﻿import { useCallback, useEffect, useMemo, useState } from 'react';
+import { enrichAxeViolation } from '@a11yzone/core';
+import type { EnrichedViolation, Impact } from '@a11yzone/core';
 import { classifyScanError, errorMessageOf, scanActiveTab } from './scan.js';
 import type { AxeRunResult } from '../types.js';
 import { IframeNotices, ViolationCard } from './components.js';
@@ -100,7 +100,7 @@ export function App() {
             width={28}
             height={28}
           />
-          <span className="brand-name">A11yFlow</span>
+          <span className="brand-name">A11yZone</span>
         </div>
         <button className="btn btn-scan" onClick={() => void runScan()} disabled={scanning}>
           {scanning ? 'Scanning' : 'Re-scan'}

@@ -1,6 +1,6 @@
-import { parse } from 'parse5';
+﻿import { parse } from 'parse5';
 import type { DefaultTreeAdapterMap } from 'parse5';
-import { parseStyleDeclarations } from '@a11y-flow/core';
+import { parseStyleDeclarations } from '@a11yzone/core';
 import { emptyElement } from '../model.js';
 import type { ParsedDocument, SourceElement } from '../model.js';
 

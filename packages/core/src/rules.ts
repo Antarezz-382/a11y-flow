@@ -1,4 +1,4 @@
-import type { FixSuggestion, RuleMeta } from './types.js';
+﻿import type { FixSuggestion, RuleMeta } from './types.js';
 import {
   contrastRatio,
   formatHex,
@@ -65,7 +65,7 @@ export const RULES: Record<string, RuleMeta> = {
     impact: 'serious',
     wcag: ['1.4.3'],
     description:
-      'Inline color/background-color pairs must reach 4.5:1 for normal text (3:1 for large text). A11yFlow computes the nearest passing color for you.',
+      'Inline color/background-color pairs must reach 4.5:1 for normal text (3:1 for large text). A11yZone computes the nearest passing color for you.',
     docsUrl: 'https://dequeuniversity.com/rules/axe/4.10/color-contrast',
   },
   'positive-tabindex': {

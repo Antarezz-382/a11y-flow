@@ -1,8 +1,8 @@
-{
-  "name": "a11y-flow-monorepo",
+﻿{
+  "name": "a11yzone-monorepo",
   "version": "0.1.0",
   "private": true,
-  "description": "A11yFlow — accessibility audit with ready-to-paste fixes. Browser extension + local CLI. Zero server cost, privacy first.",
+  "description": "A11yZone — accessibility audit with ready-to-paste fixes. Browser extension + local CLI. Zero server cost, privacy first.",
   "license": "MIT",
   "packageManager": "pnpm@10.14.0",
   "engines": {
