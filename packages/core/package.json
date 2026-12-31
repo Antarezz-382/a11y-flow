@@ -1,1 +1,26 @@
-{"name": "@a11yzone/core", "version": "0.1.0", "description": "Shared accessibility rule metadata, WCAG contrast math and fix-snippet builders for A11yZone.", "license": "MIT", "type": "module", "main": "./dist/index.js", "types": "./dist/index.d.ts", "exports": {".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"}}, "files": ["dist"], "scripts": {"build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit"}, "devDependencies": {"typescript": "~5.9.3", "vitest": "^3.2.7"}}
+{
+  "name": "@a11yzone/core",
+  "version": "0.1.1",
+  "description": "Shared accessibility rule metadata, WCAG contrast math and fix-snippet builders for A11yZone.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
